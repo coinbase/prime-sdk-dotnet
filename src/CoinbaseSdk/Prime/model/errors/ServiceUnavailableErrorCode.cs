@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ServiceUnavailableErrorCode>))]
   public enum ServiceUnavailableErrorCode
   {
+    /// <summary>
+    /// The service is temporarily unavailable. Retry the request after a backoff period.
+    /// </summary>
     SERVICE_UNAVAILABLE
   }
 }

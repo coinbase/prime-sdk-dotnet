@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioAddressBookNotFoundSubcode>))]
   public enum GetPortfolioAddressBookNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// The requested address book entry could not be found for the given portfolio_id.
+    /// </summary>
     ADDRESS_BOOK_NOT_FOUND
   }
 }

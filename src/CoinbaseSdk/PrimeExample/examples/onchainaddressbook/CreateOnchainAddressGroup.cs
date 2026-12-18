@@ -136,7 +136,10 @@ rootCommand.SetHandler((context) =>
             .WithAddresses([addressEntry])
             .Build();
 
-        var request = new CreateOnchainAddressBookEntryRequest(portfolioId, addressGroup);
+        var request = new CreateOnchainAddressBookEntryRequest(portfolioId)
+        {
+            AddressGroup = addressGroup
+        };
 
         PrettyPrinter.PrintResponse("CreateOnchainAddressBookEntryRequest", request);
 

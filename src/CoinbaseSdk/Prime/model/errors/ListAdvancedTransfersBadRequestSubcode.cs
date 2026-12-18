@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ListAdvancedTransfersBadRequestSubcode>))]
   public enum ListAdvancedTransfersBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The advanced transfer request is malformed or fails validation, such as a missing portfolio_id, a missing or unsupported transfer type, or an invalid fund movement.
+    /// </summary>
     ADVANCED_TRANSFER_REQUEST_INVALID
   }
 }

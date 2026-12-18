@@ -31,6 +31,7 @@ namespace CoinbaseSdk.Prime.Model.Enums
   /// - SPOT: Spot product.
   /// - FUTURE: Future product.
   /// - OPTION: Option product.
+  /// - BASIS: Basis product: a futures contract traded against its spot underlying, or against another futures contract of the same underlying (calendar spread); the product of SPREAD orders.
   /// </summary>
   [JsonConverter(typeof(JsonStringEnumConverter<ProductType>))]
   public enum ProductType
@@ -46,6 +47,10 @@ namespace CoinbaseSdk.Prime.Model.Enums
     /// <summary>
     /// Option product.
     /// </summary>
-    OPTION
+    OPTION,
+    /// <summary>
+    /// Basis product: a futures contract traded against its spot underlying, or against another futures contract of the same underlying (calendar spread); the product of SPREAD orders.
+    /// </summary>
+    BASIS
   }
 }

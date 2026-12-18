@@ -30,10 +30,13 @@ namespace CoinbaseSdk.Prime.AdvancedTransfer
 
     public AdvancedTransfer AdvancedTransfer { get; set; }
 
+    public string? IdempotencyKey { get; set; }
+
     public class CreateAdvancedTransferRequestBuilder
     {
       private string? _portfolioId;
       private AdvancedTransfer _advancedTransfer;
+      private string? _idempotencyKey;
 
       public CreateAdvancedTransferRequestBuilder WithPortfolioId(string portfolioId)
       {
@@ -44,6 +47,12 @@ namespace CoinbaseSdk.Prime.AdvancedTransfer
       public CreateAdvancedTransferRequestBuilder WithAdvancedTransfer(AdvancedTransfer advancedTransfer)
       {
         _advancedTransfer = advancedTransfer;
+        return this;
+      }
+
+      public CreateAdvancedTransferRequestBuilder WithIdempotencyKey(string? idempotencyKey)
+      {
+        _idempotencyKey = idempotencyKey;
         return this;
       }
 
@@ -61,6 +70,7 @@ namespace CoinbaseSdk.Prime.AdvancedTransfer
         return new CreateAdvancedTransferRequest(_portfolioId!)
         {
           AdvancedTransfer = _advancedTransfer,
+          IdempotencyKey = _idempotencyKey,
         };
       }
     }

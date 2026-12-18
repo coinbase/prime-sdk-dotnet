@@ -44,6 +44,8 @@ namespace CoinbaseSdk.Prime.Orders
 
     public string? QuoteDurationMs { get; set; }
 
+    public bool? IsBuyExact { get; set; }
+
     public class CreateQuoteRequestBuilder
     {
       private string? _portfolioId;
@@ -55,6 +57,7 @@ namespace CoinbaseSdk.Prime.Orders
       private string? _limitPrice;
       private string? _settlCurrency;
       private string? _quoteDurationMs;
+      private bool? _isBuyExact;
 
       public CreateQuoteRequestBuilder WithPortfolioId(string portfolioId)
       {
@@ -110,6 +113,12 @@ namespace CoinbaseSdk.Prime.Orders
         return this;
       }
 
+      public CreateQuoteRequestBuilder WithIsBuyExact(bool? isBuyExact)
+      {
+        _isBuyExact = isBuyExact;
+        return this;
+      }
+
       private void Validate()
       {
         if (string.IsNullOrWhiteSpace(_portfolioId))
@@ -131,6 +140,7 @@ namespace CoinbaseSdk.Prime.Orders
           LimitPrice = _limitPrice,
           SettlCurrency = _settlCurrency,
           QuoteDurationMs = _quoteDurationMs,
+          IsBuyExact = _isBuyExact,
         };
       }
     }

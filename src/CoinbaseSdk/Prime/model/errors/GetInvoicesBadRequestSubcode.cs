@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetInvoicesBadRequestSubcode>))]
   public enum GetInvoicesBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID
   }
 }

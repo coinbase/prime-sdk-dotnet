@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetEntityRewardsRateNotFoundSubcode>))]
   public enum GetEntityRewardsRateNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND
   }
 }

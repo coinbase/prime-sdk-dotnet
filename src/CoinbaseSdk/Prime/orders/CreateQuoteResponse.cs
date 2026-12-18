@@ -33,6 +33,8 @@ namespace CoinbaseSdk.Prime.Orders
 
     public string? QuoteDurationMs { get; set; }
 
+    public bool? IsBuyExact { get; set; }
+
     public CreateQuoteResponse() { }
   }
 }

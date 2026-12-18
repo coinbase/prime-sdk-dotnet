@@ -29,13 +29,37 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ServiceUnavailableSubcode>))]
   public enum ServiceUnavailableSubcode
   {
+    /// <summary>
+    /// The API is currently in maintenance mode and not accepting this request. Maintenance windows can be extended; check https://status.prime.coinbase.com before retrying.
+    /// </summary>
     SERVER_MAINTENANCE_MODE_ACTIVE,
+    /// <summary>
+    /// The trading service needed to process this order request is temporarily unavailable.
+    /// </summary>
     ORDER_SERVICE_UNAVAILABLE,
+    /// <summary>
+    /// The service needed to fetch or process wallet data is temporarily unavailable, or wallet balances could not be resolved.
+    /// </summary>
     WALLET_SERVICE_UNAVAILABLE,
+    /// <summary>
+    /// Asset information could not be retrieved at this time.
+    /// </summary>
     ASSET_SERVICE_UNAVAILABLE,
+    /// <summary>
+    /// Financing data cannot be retrieved right now. This is a service-wide condition unrelated to your request or account.
+    /// </summary>
     FINANCING_SERVICE_UNAVAILABLE,
+    /// <summary>
+    /// The transaction data needed to fulfill this request is temporarily unavailable.
+    /// </summary>
     TRANSACTION_SERVICE_UNAVAILABLE,
+    /// <summary>
+    /// The staking service could not process the request after repeated attempts.
+    /// </summary>
     STAKING_SERVICE_UNAVAILABLE,
+    /// <summary>
+    /// The service needed to process this advanced transfer request is currently unavailable or has reached a rate limit.
+    /// </summary>
     ADVANCED_TRANSFER_SERVICE_UNAVAILABLE
   }
 }

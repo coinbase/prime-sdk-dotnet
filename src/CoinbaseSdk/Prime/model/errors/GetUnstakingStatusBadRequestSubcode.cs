@@ -29,12 +29,33 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetUnstakingStatusBadRequestSubcode>))]
   public enum GetUnstakingStatusBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The wallet_id field is required but was not included in the request.
+    /// </summary>
     WALLET_ID_REQUIRED,
+    /// <summary>
+    /// The wallet_id field is not a valid UUID.
+    /// </summary>
     WALLET_ID_INVALID,
+    /// <summary>
+    /// The wallet's type does not support this operation.
+    /// </summary>
     WALLET_TYPE_NOT_SUPPORTED,
+    /// <summary>
+    /// The staking, unstaking, or claim-rewards request contained an invalid parameter, such as an unsupported amount, address, option, or allocation.
+    /// </summary>
     STAKING_REQUEST_INVALID,
+    /// <summary>
+    /// The requested currency or wallet's asset is not supported for this staking operation.
+    /// </summary>
     STAKING_CURRENCY_UNSUPPORTED
   }
 }

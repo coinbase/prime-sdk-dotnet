@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetMarketDataBadRequestSubcode>))]
   public enum GetMarketDataBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The request contained an invalid argument, such as an unrecognized entity_id, cursor, or sort_direction.
+    /// </summary>
     MARKET_DATA_INVALID_ARGUMENT
   }
 }

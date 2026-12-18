@@ -124,6 +124,14 @@ namespace CoinbaseSdk.Prime.Model
     /// Fcm excess available to return.
     /// </summary>
     public string? FcmExcessAvailableToReturn { get; set; }
+    /// <summary>
+    /// Total account equity in USD after pending withdrawals, before collateral caps and cash-equivalent haircuts.
+    /// </summary>
+    public string? RawAccountEquity { get; set; }
+    /// <summary>
+    /// Total account equity in USD after pending withdrawals and collateral caps, before cash-equivalent haircuts.
+    /// </summary>
+    public string? PreHaircutAccountEquity { get; set; }
     public CrossMarginPrimeMarginSummary() { }
 
     public CrossMarginPrimeMarginSummary(Builder builder)
@@ -150,6 +158,8 @@ namespace CoinbaseSdk.Prime.Model
       this.DeficitRatio = builder.deficitRatio;
       this.MarginThresholds = builder.marginThresholds;
       this.FcmExcessAvailableToReturn = builder.fcmExcessAvailableToReturn;
+      this.RawAccountEquity = builder.rawAccountEquity;
+      this.PreHaircutAccountEquity = builder.preHaircutAccountEquity;
     }
 
     public class Builder
@@ -177,6 +187,8 @@ namespace CoinbaseSdk.Prime.Model
       internal string? deficitRatio;
       internal PrimeXMMarginCallThresholds? marginThresholds;
       internal string? fcmExcessAvailableToReturn;
+      internal string? rawAccountEquity;
+      internal string? preHaircutAccountEquity;
 #pragma warning restore SA1307, SA1401
       public Builder WithMarginRequirement(string? marginRequirement)
       {
@@ -286,6 +298,16 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithFcmExcessAvailableToReturn(string? fcmExcessAvailableToReturn)
       {
         this.fcmExcessAvailableToReturn = fcmExcessAvailableToReturn;
+        return this;
+      }
+      public Builder WithRawAccountEquity(string? rawAccountEquity)
+      {
+        this.rawAccountEquity = rawAccountEquity;
+        return this;
+      }
+      public Builder WithPreHaircutAccountEquity(string? preHaircutAccountEquity)
+      {
+        this.preHaircutAccountEquity = preHaircutAccountEquity;
         return this;
       }
       public CrossMarginPrimeMarginSummary Build()

@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioCounterpartyIDBadRequestSubcode>))]
   public enum GetPortfolioCounterpartyIDBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio's type does not support this operation.
+    /// </summary>
     PORTFOLIO_TYPE_UNSUPPORTED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID
   }
 }

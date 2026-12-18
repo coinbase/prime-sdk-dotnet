@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetAllocationNotFoundSubcode>))]
   public enum GetAllocationNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// The requested allocation could not be found, either because it does not exist or because the orders being allocated could not be retrieved.
+    /// </summary>
     ALLOCATION_NOT_FOUND
   }
 }

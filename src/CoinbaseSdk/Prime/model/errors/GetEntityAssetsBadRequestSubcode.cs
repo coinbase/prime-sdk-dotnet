@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetEntityAssetsBadRequestSubcode>))]
   public enum GetEntityAssetsBadRequestSubcode
   {
+    /// <summary>
+    /// The asset lookup request contains an invalid argument, such as an unsupported currency symbol or malformed asset identifier.
+    /// </summary>
     ASSET_REQUEST_INVALID
   }
 }

@@ -35,7 +35,7 @@ namespace CoinbaseSdk.Prime.Model
     /// </summary>
     public string? FirstName { get; set; }
     /// <summary>
-    /// optional middle name (currently unused).
+    /// Optional middle name. Joined between first and last name.
     /// </summary>
     public string? MiddleName { get; set; }
     /// <summary>

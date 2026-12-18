@@ -29,18 +29,61 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreateWalletBadRequestSubcode>))]
   public enum CreateWalletBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The wallet's type does not support this operation.
+    /// </summary>
     WALLET_TYPE_NOT_SUPPORTED,
+    /// <summary>
+    /// The request contains an invalid argument for this wallet operation.
+    /// </summary>
     WALLET_REQUEST_INVALID,
+    /// <summary>
+    /// The symbols filter cannot be set when the wallet type is ONCHAIN.
+    /// </summary>
     WALLET_ONCHAIN_SYMBOLS_NOT_ALLOWED,
+    /// <summary>
+    /// The wallet request failed a precondition, such as the wallet not being able to accept the requested action.
+    /// </summary>
     WALLET_FAILED_PRECONDITION,
+    /// <summary>
+    /// The network_id field is required but was not provided.
+    /// </summary>
     WALLET_NETWORK_ID_REQUIRED,
+    /// <summary>
+    /// The network identifier is malformed. It must be in the format {network_id}-{network_type} (e.g. base-mainnet), with no spaces, and each part no longer than 20 characters.
+    /// </summary>
     WALLET_NETWORK_INVALID,
+    /// <summary>
+    /// Onchain wallet setup for this network family has not been completed yet, and must be done through the Prime web application before creating this wallet via the API.
+    /// </summary>
     WALLET_ONCHAIN_SETUP_UNAVAILABLE,
+    /// <summary>
+    /// The name field is required but was not provided.
+    /// </summary>
     WALLET_NAME_REQUIRED,
+    /// <summary>
+    /// The symbol field is required for wallet types other than ONCHAIN.
+    /// </summary>
     WALLET_SYMBOL_REQUIRED,
+    /// <summary>
+    /// The network_family field is required when wallet_type is ONCHAIN.
+    /// </summary>
     WALLET_NETWORK_FAMILY_REQUIRED,
+    /// <summary>
+    /// The network_family field must not be set when wallet_type is not ONCHAIN.
+    /// </summary>
     WALLET_NETWORK_FAMILY_NOT_ALLOWED,
-    WALLET_NETWORK_TYPE_REQUIRED
+    /// <summary>
+    /// The type field on the network object is required but was not provided.
+    /// </summary>
+    WALLET_NETWORK_TYPE_REQUIRED,
+    /// <summary>
+    /// The wallet name must be at most 35 characters and contain only letters, numbers, spaces and the characters !@#$%(){}[]:&lt;&gt;/,-_|.
+    /// </summary>
+    WALLET_NAME_INVALID
   }
 }

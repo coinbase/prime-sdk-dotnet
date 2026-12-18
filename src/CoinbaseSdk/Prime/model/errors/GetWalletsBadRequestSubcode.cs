@@ -29,9 +29,21 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetWalletsBadRequestSubcode>))]
   public enum GetWalletsBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The request contains an invalid argument for this wallet operation.
+    /// </summary>
     WALLET_REQUEST_INVALID,
+    /// <summary>
+    /// The symbols filter cannot be set when the wallet type is ONCHAIN.
+    /// </summary>
     WALLET_ONCHAIN_SYMBOLS_NOT_ALLOWED
   }
 }

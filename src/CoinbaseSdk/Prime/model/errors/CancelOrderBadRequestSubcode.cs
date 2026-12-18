@@ -29,14 +29,41 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CancelOrderBadRequestSubcode>))]
   public enum CancelOrderBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The order_id field is missing from the request.
+    /// </summary>
     ORDER_ID_REQUIRED,
+    /// <summary>
+    /// The order_id provided is not a valid UUID.
+    /// </summary>
     ORDER_ID_INVALID,
+    /// <summary>
+    /// The product_id is not a valid or currently tradable product for this request.
+    /// </summary>
     ORDER_PRODUCT_ID_INVALID,
+    /// <summary>
+    /// The order is fully filled and can no longer be canceled.
+    /// </summary>
     ORDER_FULLY_FILLED,
+    /// <summary>
+    /// The order is currently being replaced (edited) and cannot be canceled while that is in progress.
+    /// </summary>
     ORDER_BEING_REPLACED,
+    /// <summary>
+    /// A cancel request for this order has already been submitted and is still being processed.
+    /// </summary>
     ORDER_CANCEL_DUPLICATE,
+    /// <summary>
+    /// The FCM trading session associated with this order is not valid for the requested cancel operation.
+    /// </summary>
     ORDER_SESSION_INVALID
   }
 }

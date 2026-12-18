@@ -42,6 +42,10 @@ namespace CoinbaseSdk.Prime.Model
     /// Optional quote timeout in milliseconds. Defaults to 3000 ms (3 seconds) if not specified. Maximum allowed value is 30000 ms (30 seconds); requests with a larger value are rejected. Mirrors FIX tag 8090 (QuoteRequestGoodForMs).
     /// </summary>
     public string? QuoteDurationMs { get; set; }
+    /// <summary>
+    /// Buy Exact order flag. When true, fees for a BUY Rfq sized in quote_value are charged on top of the requested quote_value instead of being carved out of it. Only valid for BUY RFQs sized in quote_value on SPOT products.
+    /// </summary>
+    public bool? IsBuyExact { get; set; }
     public Rfq() { }
 
     public Rfq(Builder builder)
@@ -54,6 +58,7 @@ namespace CoinbaseSdk.Prime.Model
       this.LimitPrice = builder.limitPrice;
       this.SettlCurrency = builder.settlCurrency;
       this.QuoteDurationMs = builder.quoteDurationMs;
+      this.IsBuyExact = builder.isBuyExact;
     }
 
     public class Builder
@@ -67,6 +72,7 @@ namespace CoinbaseSdk.Prime.Model
       internal string limitPrice = default!;
       internal string? settlCurrency;
       internal string? quoteDurationMs;
+      internal bool? isBuyExact;
 #pragma warning restore SA1307, SA1401
       public Builder WithProductId(string productId)
       {
@@ -106,6 +112,11 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithQuoteDurationMs(string? quoteDurationMs)
       {
         this.quoteDurationMs = quoteDurationMs;
+        return this;
+      }
+      public Builder WithIsBuyExact(bool? isBuyExact)
+      {
+        this.isBuyExact = isBuyExact;
         return this;
       }
       public Rfq Build()

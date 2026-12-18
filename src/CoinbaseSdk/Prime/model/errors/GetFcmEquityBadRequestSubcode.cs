@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetFcmEquityBadRequestSubcode>))]
   public enum GetFcmEquityBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED
   }
 }

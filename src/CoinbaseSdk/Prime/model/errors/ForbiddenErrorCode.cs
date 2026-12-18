@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ForbiddenErrorCode>))]
   public enum ForbiddenErrorCode
   {
+    /// <summary>
+    /// You do not have permission to perform this action with the current API key.
+    /// </summary>
     PERMISSION_DENIED
   }
 }

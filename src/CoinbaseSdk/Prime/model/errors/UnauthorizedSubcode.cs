@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<UnauthorizedSubcode>))]
   public enum UnauthorizedSubcode
   {
+    /// <summary>
+    /// The request could not be authenticated. Check that the credentials supplied with the request are valid.
+    /// </summary>
     AUTH_UNAUTHENTICATED,
+    /// <summary>
+    /// Portfolio margin is not enabled for the requested portfolio or entity, so this financing endpoint cannot return data.
+    /// </summary>
     FINANCING_PORTFOLIO_MARGIN_NOT_ENABLED
   }
 }

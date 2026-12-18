@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CancelFuturesSweepNotFoundSubcode>))]
   public enum CancelFuturesSweepNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// No sweep request was found for the given entity_id, including when there is no pending sweep available to cancel.
+    /// </summary>
     FCM_SWEEP_NOT_FOUND
   }
 }

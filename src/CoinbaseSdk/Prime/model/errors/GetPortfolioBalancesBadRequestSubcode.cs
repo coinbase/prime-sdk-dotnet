@@ -29,9 +29,21 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioBalancesBadRequestSubcode>))]
   public enum GetPortfolioBalancesBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The portfolio balances request contains an invalid cursor or filter.
+    /// </summary>
     PORTFOLIO_BALANCES_INVALID_ARGUMENT,
+    /// <summary>
+    /// The asset lookup request contains an invalid argument, such as an unsupported currency symbol or malformed asset identifier.
+    /// </summary>
     ASSET_REQUEST_INVALID
   }
 }

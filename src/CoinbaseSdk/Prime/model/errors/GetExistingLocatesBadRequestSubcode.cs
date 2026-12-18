@@ -29,11 +29,29 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetExistingLocatesBadRequestSubcode>))]
   public enum GetExistingLocatesBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The locate_date value is not a valid YYYY-MM-DD date.
+    /// </summary>
     LOCATE_DATE_INVALID,
+    /// <summary>
+    /// The stock locate request is invalid — for example, both locate_date and locate_ids are missing, or the requested locate_date is in the past or too far in the future.
+    /// </summary>
     LOCATE_REQUEST_INVALID,
+    /// <summary>
+    /// One or more values in locate_ids are not valid UUIDs.
+    /// </summary>
     LOCATE_IDS_INVALID,
+    /// <summary>
+    /// The stock locate request failed a precondition, such as no availability for the requested currency or portfolio margin not being enabled.
+    /// </summary>
     LOCATE_FAILED_PRECONDITION
   }
 }

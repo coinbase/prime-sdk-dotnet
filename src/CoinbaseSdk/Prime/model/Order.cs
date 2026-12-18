@@ -48,6 +48,7 @@ namespace CoinbaseSdk.Prime.Model
     /// - UNKNOWN_ORDER_SIDE: nil value.
     /// - BUY: Buy order.
     /// - SELL: Sell order.
+    /// - MULTIPLE: Response only: a SPREAD order, whose legs carry their own sides (see `spread_details`); not accepted in requests.
     /// </summary>
     public OrderSide? Side { get; set; }
     /// <summary>
@@ -64,18 +65,19 @@ namespace CoinbaseSdk.Prime.Model
     /// - STOP_LIMIT: A [conditional order combined of stop order and limit order](https://en.wikipedia.org/wiki/Order_(exchange)#Stop-limit_order).
     /// - RFQ: A [request for quote](https://en.wikipedia.org/wiki/Request_for_quote).
     /// - PEG: A pegged order that dynamically adjust based on market conditions while maintaining execution discretion and avoiding adverse selection.
+    /// - SPREAD: A spread order that trades a futures contract against its spot underlying, or against another futures contract of the same underlying (calendar spread), to capture a target spread (futures price - spot price, or back month - front month).
     /// </summary>
     public OrderType? Type { get; set; }
     /// <summary>
-    /// Order size in base asset units (either &#x60;base_quantity&#x60; or &#x60;quote_value&#x60; is required)
+    /// Order size in base asset units (either &#x60;base_quantity&#x60; or &#x60;quote_value&#x60; is required). For SPREAD orders, in the primary leg&#39;s units: a whole number of contracts when it is a futures product
     /// </summary>
     public string? BaseQuantity { get; set; }
     /// <summary>
-    /// Order size in quote asset units, i.e. the amount the user wants to spend (when buying) or receive (when selling); the quantity in base units will be determined based on the market liquidity and indicated &#x60;quote_value&#x60;. Either &#x60;base_quantity&#x60; or &#x60;quote_value&#x60; is required
+    /// Order size in quote asset units, i.e. the amount the user wants to spend (when buying) or receive (when selling); the quantity in base units will be determined based on the market liquidity and indicated &#x60;quote_value&#x60;. Either &#x60;base_quantity&#x60; or &#x60;quote_value&#x60; is required. Not supported for SPREAD orders
     /// </summary>
     public string? QuoteValue { get; set; }
     /// <summary>
-    /// The limit price (required for TWAP, VWAP, LIMIT and STOP_LIMIT orders)
+    /// The limit price (required for TWAP, VWAP, LIMIT and STOP_LIMIT orders). Empty for SPREAD orders, which carry a spread limit in &#x60;spread_details&#x60; instead
     /// </summary>
     public string? LimitPrice { get; set; }
     /// <summary>
@@ -109,23 +111,23 @@ namespace CoinbaseSdk.Prime.Model
     /// </summary>
     public DateTime? CreatedAt { get; set; }
     /// <summary>
-    /// Size filled (in base asset units)
+    /// Size filled (in base asset units). Empty for SPREAD orders, whose legs fill in different units; see &#x60;spread_details&#x60; for each leg&#39;s value
     /// </summary>
     public string? FilledQuantity { get; set; }
     /// <summary>
-    /// Market value filled (in quote asset units)
+    /// Market value filled (in quote asset units). For SPREAD orders, the sum of both legs&#39; filled values
     /// </summary>
     public string? FilledValue { get; set; }
     /// <summary>
-    /// Indicates the average &#x60;filled_price&#x60;
+    /// Indicates the average &#x60;filled_price&#x60;. Empty for SPREAD orders; see &#x60;spread_details&#x60; for each leg&#39;s value
     /// </summary>
     public string? AverageFilledPrice { get; set; }
     /// <summary>
-    /// Total commission paid on this order (in quote asset units) - - only applicable for partially- or fully-filled orders
+    /// Total commission paid on this order (in quote asset units) - - only applicable for partially- or fully-filled orders. For SPREAD orders, the sum of both legs&#39; commissions; &#x60;commission_detail_total&#x60; is empty and each leg&#39;s breakdown is in &#x60;spread_details&#x60;
     /// </summary>
     public string? Commission { get; set; }
     /// <summary>
-    /// Fee charged by the exchange for Cost Plus commission configurations. Exchange fee will be 0 for All In commission configurations.
+    /// Fee charged by the exchange for Cost Plus commission configurations. Exchange fee will be 0 for All In commission configurations. For SPREAD orders, the sum of both legs&#39; exchange fees (&#x60;spread_details.primary_leg.exchange_fee&#x60; and &#x60;spread_details.secondary_leg.exchange_fee&#x60;).
     /// </summary>
     public string? ExchangeFee { get; set; }
     /// <summary>
@@ -137,7 +139,7 @@ namespace CoinbaseSdk.Prime.Model
     /// </summary>
     public string? StopPrice { get; set; }
     /// <summary>
-    /// Indicates the average &#x60;filled_price&#x60; net of commissions and fees
+    /// Indicates the average &#x60;filled_price&#x60; net of commissions and fees. Empty for SPREAD orders; see &#x60;spread_details&#x60; for each leg&#39;s value
     /// </summary>
     public string? NetAverageFilledPrice { get; set; }
     /// <summary>
@@ -193,6 +195,7 @@ namespace CoinbaseSdk.Prime.Model
     /// - SPOT: Spot product.
     /// - FUTURE: Future product.
     /// - OPTION: Option product.
+    /// - BASIS: Basis product: a futures contract traded against its spot underlying, or against another futures contract of the same underlying (calendar spread); the product of SPREAD orders.
     /// </summary>
     public ProductType? ProductType { get; set; }
     public CommissionDetailTotal? CommissionDetailTotal { get; set; }
@@ -200,6 +203,22 @@ namespace CoinbaseSdk.Prime.Model
     /// Indicates if this was a buy exact order (fees charged on top of quote size for BUY orders sized in quote)
     /// </summary>
     public bool? IsBuyExact { get; set; }
+    /// <summary>
+    /// LimitPriceType indicates the unit `limit_price` is denominated in. Only meaningful for.
+    /// Deribit options - leave unspecified for every other order type and product, which are.
+    /// always priced in the quote currency.
+    /// - UNKNOWN_LIMIT_PRICE_TYPE: nil value - `limit_price` is interpreted in the product's default/native unit.
+    /// - LIMIT_PRICE_TYPE_BASE_ASSET: `limit_price` is denominated in the underlying base asset (e.g. BTC for a BTC option).
+    /// Only valid for Deribit options settled in the base asset.
+    /// - LIMIT_PRICE_TYPE_QUOTE_ASSET: `limit_price` is denominated in the quote asset (e.g. USD/USDC).
+    /// - LIMIT_PRICE_TYPE_IMPLIED_VOLATILITY: `limit_price` is an implied volatility percentage rather than a monetary amount.
+    /// (e.g. "65.5" means 65.5% implied volatility).
+    /// </summary>
+    public LimitPriceType? LimitPriceType { get; set; }
+    /// <summary>
+    /// A SPREAD order as placed and executed: the spread configuration, the spread product and each leg's fills.
+    /// </summary>
+    public SpreadDetails? SpreadDetails { get; set; }
     public Order() { }
 
     public Order(Builder builder)
@@ -242,6 +261,8 @@ namespace CoinbaseSdk.Prime.Model
       this.ProductType = builder.productType;
       this.CommissionDetailTotal = builder.commissionDetailTotal;
       this.IsBuyExact = builder.isBuyExact;
+      this.LimitPriceType = builder.limitPriceType;
+      this.SpreadDetails = builder.spreadDetails;
     }
 
     public class Builder
@@ -285,6 +306,8 @@ namespace CoinbaseSdk.Prime.Model
       internal ProductType? productType;
       internal CommissionDetailTotal? commissionDetailTotal;
       internal bool? isBuyExact;
+      internal LimitPriceType? limitPriceType;
+      internal SpreadDetails? spreadDetails;
 #pragma warning restore SA1307, SA1401
       public Builder WithId(string? id)
       {
@@ -474,6 +497,16 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithIsBuyExact(bool? isBuyExact)
       {
         this.isBuyExact = isBuyExact;
+        return this;
+      }
+      public Builder WithLimitPriceType(LimitPriceType? limitPriceType)
+      {
+        this.limitPriceType = limitPriceType;
+        return this;
+      }
+      public Builder WithSpreadDetails(SpreadDetails? spreadDetails)
+      {
+        this.spreadDetails = spreadDetails;
         return this;
       }
       public Order Build()

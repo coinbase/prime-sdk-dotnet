@@ -57,6 +57,10 @@ namespace CoinbaseSdk.Prime.Model
     /// Expiration time of position
     /// </summary>
     public DateTime? ExpirationTime { get; set; }
+    /// <summary>
+    /// Funding PNL, populated only for perpetual futures positions
+    /// </summary>
+    public string? FundingPnl { get; set; }
     public FcmPosition() { }
 
     public FcmPosition(Builder builder)
@@ -69,6 +73,7 @@ namespace CoinbaseSdk.Prime.Model
       this.CurrentPrice = builder.currentPrice;
       this.AvgEntryPrice = builder.avgEntryPrice;
       this.ExpirationTime = builder.expirationTime;
+      this.FundingPnl = builder.fundingPnl;
     }
 
     public class Builder
@@ -82,6 +87,7 @@ namespace CoinbaseSdk.Prime.Model
       internal string? currentPrice;
       internal string? avgEntryPrice;
       internal DateTime? expirationTime;
+      internal string? fundingPnl;
 #pragma warning restore SA1307, SA1401
       public Builder WithProductId(string? productId)
       {
@@ -121,6 +127,11 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithExpirationTime(DateTime? expirationTime)
       {
         this.expirationTime = expirationTime;
+        return this;
+      }
+      public Builder WithFundingPnl(string? fundingPnl)
+      {
+        this.fundingPnl = fundingPnl;
         return this;
       }
       public FcmPosition Build()

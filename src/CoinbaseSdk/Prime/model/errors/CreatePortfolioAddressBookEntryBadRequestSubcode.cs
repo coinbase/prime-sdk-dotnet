@@ -29,11 +29,29 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreatePortfolioAddressBookEntryBadRequestSubcode>))]
   public enum CreatePortfolioAddressBookEntryBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The address book request contains an invalid argument, such as a malformed address or currency_symbol.
+    /// </summary>
     ADDRESS_BOOK_INVALID_ARGUMENT,
+    /// <summary>
+    /// The address book entry could not be created or retrieved because a precondition was not met.
+    /// </summary>
     ADDRESS_BOOK_FAILED_PRECONDITION,
+    /// <summary>
+    /// The address field is required to create an address book entry.
+    /// </summary>
     ADDRESS_BOOK_ADDRESS_REQUIRED,
+    /// <summary>
+    /// The currency_symbol field is required to create an address book entry.
+    /// </summary>
     ADDRESS_BOOK_CURRENCY_SYMBOL_REQUIRED,
+    /// <summary>
+    /// The name field is required to create an address book entry.
+    /// </summary>
     ADDRESS_BOOK_NAME_REQUIRED
   }
 }

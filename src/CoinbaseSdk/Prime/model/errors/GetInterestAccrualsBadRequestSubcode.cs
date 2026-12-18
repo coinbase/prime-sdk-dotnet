@@ -29,15 +29,45 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetInterestAccrualsBadRequestSubcode>))]
   public enum GetInterestAccrualsBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The start_date field is required but was not provided.
+    /// </summary>
     FINANCING_START_DATE_REQUIRED,
+    /// <summary>
+    /// The end_date field is required but was not provided.
+    /// </summary>
     FINANCING_END_DATE_REQUIRED,
+    /// <summary>
+    /// The start_date value is not a valid RFC 3339 timestamp.
+    /// </summary>
     FINANCING_START_DATE_INVALID,
+    /// <summary>
+    /// The end_date value is not a valid RFC 3339 timestamp.
+    /// </summary>
     FINANCING_END_DATE_INVALID,
+    /// <summary>
+    /// One or more parameters in the interest accruals request are invalid, such as entity_id, portfolio_id, start_date, or end_date.
+    /// </summary>
     FINANCING_ACCRUALS_INVALID_ARGUMENT,
+    /// <summary>
+    /// The interest accruals request failed a precondition, such as an invalid date range for the requested entity or portfolio.
+    /// </summary>
     FINANCING_FAILED_PRECONDITION,
+    /// <summary>
+    /// The requested start_date to end_date range exceeds the maximum trailing period of 12 months for interest accruals.
+    /// </summary>
     FINANCING_ACCRUALS_RANGE_EXCEEDED
   }
 }

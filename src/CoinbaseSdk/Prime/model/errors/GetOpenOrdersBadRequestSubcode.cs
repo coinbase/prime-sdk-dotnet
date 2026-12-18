@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetOpenOrdersBadRequestSubcode>))]
   public enum GetOpenOrdersBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The query would return more results than this endpoint allows. Narrow the query or use the Websocket API for a full stream of results.
+    /// </summary>
     ORDER_LIMIT_EXCEEDED
   }
 }

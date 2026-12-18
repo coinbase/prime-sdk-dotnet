@@ -29,10 +29,25 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioProductsBadRequestSubcode>))]
   public enum GetPortfolioProductsBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// Futures products are not enabled for the specified portfolio_id.
+    /// </summary>
     PRODUCT_FUTURES_NOT_ENABLED,
+    /// <summary>
+    /// The limit field must be a positive number.
+    /// </summary>
     PRODUCT_LIMIT_INVALID,
+    /// <summary>
+    /// Options products are not enabled for the specified portfolio_id.
+    /// </summary>
     PRODUCT_OPTIONS_NOT_ENABLED
   }
 }

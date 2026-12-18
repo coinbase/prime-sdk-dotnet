@@ -79,6 +79,9 @@ namespace CoinbaseSdk.Prime.Model
     /// - PORTFOLIO_STAKE: Portfolio-level staking operation.
     /// - PORTFOLIO_UNSTAKE: Portfolio-level unstaking operation.
     /// - MERGE_STAKE: On-chain transaction consolidating funds from different addresses belonging to the same wallet.
+    /// - ONCHAIN_DEPOSIT: On-chain deposit detected into a Prime Onchain Wallet.
+    /// - ONCHAIN_REWARD: Automated on-chain reward payout to a blockchain address.
+    /// - ONCHAIN_MESSAGE: Message signing initiated with Prime Onchain Wallet; no funds move on-chain.
     /// </summary>
     public TransactionType? Type { get; set; }
     /// <summary>
@@ -140,21 +143,21 @@ namespace CoinbaseSdk.Prime.Model
     /// </summary>
     public DateTime? CompletedAt { get; set; }
     /// <summary>
-    /// The transaction amount in whole units
+    /// The transaction amount (in whole units). For example, \&quot;1.50\&quot; represents 1.5 of the associated symbol.  Examples:  - \&quot;100\&quot;  - \&quot;1.123456\&quot; (precision varies by asset; USDC, for example, supports up to 6 decimal places)  - \&quot;0.50\&quot;
     /// </summary>
     public string? Amount { get; set; }
     public TransferLocation? TransferFrom { get; set; }
     public TransferLocation? TransferTo { get; set; }
     /// <summary>
-    /// The blockchain network fees (in whole units) required in order to broadcast the transaction
+    /// The blockchain network fees (in whole units) required in order to broadcast the transaction. Does not carry the Advanced Transfer Coinbase fee.
     /// </summary>
     public string? NetworkFees { get; set; }
     /// <summary>
-    /// The fees that the customer paid for the transaction (in whole units)
+    /// The charged fee (in whole units). On the transfer, coinbase_fees is set and fees is 0. On the send, the same charge is on fees and fee_symbol, and coinbase_fees is omitted. Crypto and fiat sends that belong to the transfer use those transfer and send fields. A bank withdrawal that is not part of the transfer is unchanged.
     /// </summary>
     public string? Fees { get; set; }
     /// <summary>
-    /// The asset in which fees will be paid
+    /// The asset in which fees is denominated. On the send, the same charge is on fees and fee_symbol, and coinbase_fees is omitted. On the transfer, fee_symbol is empty.
     /// </summary>
     public string? FeeSymbol { get; set; }
     /// <summary>
@@ -175,7 +178,7 @@ namespace CoinbaseSdk.Prime.Model
     /// </summary>
     public string? Network { get; set; }
     /// <summary>
-    /// The estimated asset changes (onchain)
+    /// The estimated asset changes (onchain/onchain)
     /// </summary>
     public List<AssetChange>? EstimatedAssetChanges { get; set; }
     public TransactionMetadata? Metadata { get; set; }
@@ -189,6 +192,10 @@ namespace CoinbaseSdk.Prime.Model
     /// Represents the status of various process requirements for a transaction.
     /// </summary>
     public ProcessRequirements? ProcessRequirements { get; set; }
+    /// <summary>
+    /// Coinbase fees on the transfer (amount, symbol, wallet_id), where fees is 0. On the send, the same charge is on fees and fee_symbol, and coinbase_fees is omitted. When you total fees, do not add coinbase_fees from the transfer to the send&#39;s fees, or you will count the charge twice. A wallet transaction list includes the fees paid by that wallet. Get Transaction and the portfolio transaction list include every fee paid in the requesting portfolio. Fees paid in the counterparty&#39;s portfolio are omitted.
+    /// </summary>
+    public List<CoinbaseFee>? CoinbaseFees { get; set; }
     public Transaction() { }
 
     public Transaction(Builder builder)
@@ -218,6 +225,7 @@ namespace CoinbaseSdk.Prime.Model
       this.OnchainDetails = builder.onchainDetails;
       this.NetworkInfo = builder.networkInfo;
       this.ProcessRequirements = builder.processRequirements;
+      this.CoinbaseFees = builder.coinbaseFees;
     }
 
     public class Builder
@@ -248,6 +256,7 @@ namespace CoinbaseSdk.Prime.Model
       internal OnchainTransactionDetails? onchainDetails;
       internal Network? networkInfo;
       internal ProcessRequirements? processRequirements;
+      internal List<CoinbaseFee>? coinbaseFees;
 #pragma warning restore SA1307, SA1401
       public Builder WithId(string? id)
       {
@@ -372,6 +381,11 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithProcessRequirements(ProcessRequirements? processRequirements)
       {
         this.processRequirements = processRequirements;
+        return this;
+      }
+      public Builder WithCoinbaseFees(List<CoinbaseFee>? coinbaseFees)
+      {
+        this.coinbaseFees = coinbaseFees;
         return this;
       }
       public Transaction Build()

@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetMarketDataNotFoundSubcode>))]
   public enum GetMarketDataNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// No market data was found for the given entity_id.
+    /// </summary>
     MARKET_DATA_NOT_FOUND
   }
 }

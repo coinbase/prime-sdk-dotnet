@@ -43,6 +43,7 @@ namespace CoinbaseSdk.Prime.Model
     /// - SEN: DEPRECATED. A Silvergate Exchange Network deposit.
     /// - SWIFT: A SWIFT deposit.
     /// - SEPA: A SEPA deposit (Single Euro Payments Area).
+    /// - KINEXYS: A JPM Kinexys deposit.
     /// </summary>
     public WalletDepositInstructionType? Type { get; set; }
     /// <summary>

@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetMarginInformationBadRequestSubcode>))]
   public enum GetMarginInformationBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// One or more parameters in the margin information request are invalid, such as entity_id.
+    /// </summary>
     MARGIN_INFORMATION_REQUEST_INVALID
   }
 }

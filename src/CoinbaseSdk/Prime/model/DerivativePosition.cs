@@ -86,6 +86,10 @@ namespace CoinbaseSdk.Prime.Model
     /// Venue ID of the position
     /// </summary>
     public string? VenueId { get; set; }
+    /// <summary>
+    /// Funding PNL, populated only for perpetual futures positions
+    /// </summary>
+    public string? FundingPnl { get; set; }
     public DerivativePosition() { }
 
     public DerivativePosition(Builder builder)
@@ -102,6 +106,7 @@ namespace CoinbaseSdk.Prime.Model
       this.Currency = builder.currency;
       this.OptionsDetails = builder.optionsDetails;
       this.VenueId = builder.venueId;
+      this.FundingPnl = builder.fundingPnl;
     }
 
     public class Builder
@@ -119,6 +124,7 @@ namespace CoinbaseSdk.Prime.Model
       internal string? currency;
       internal OptionsDetails? optionsDetails;
       internal string? venueId;
+      internal string? fundingPnl;
 #pragma warning restore SA1307, SA1401
       public Builder WithProductId(string? productId)
       {
@@ -178,6 +184,11 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithVenueId(string? venueId)
       {
         this.venueId = venueId;
+        return this;
+      }
+      public Builder WithFundingPnl(string? fundingPnl)
+      {
+        this.fundingPnl = fundingPnl;
         return this;
       }
       public DerivativePosition Build()

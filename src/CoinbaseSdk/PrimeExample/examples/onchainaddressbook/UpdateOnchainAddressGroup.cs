@@ -147,7 +147,10 @@ rootCommand.SetHandler((context) =>
 
         var addressGroup = addressGroupBuilder.Build();
 
-        var request = new UpdateOnchainAddressBookEntryRequest(portfolioId, addressGroup);
+        var request = new UpdateOnchainAddressBookEntryRequest(portfolioId)
+        {
+            AddressGroup = addressGroup
+        };
 
         PrettyPrinter.PrintResponse("UpdateOnchainAddressBookEntryRequest", request);
 

@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreateAdvancedTransferNotFoundSubcode>))]
   public enum CreateAdvancedTransferNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// A resource referenced by the advanced transfer request could not be found.
+    /// </summary>
     ADVANCED_TRANSFER_NOT_FOUND
   }
 }

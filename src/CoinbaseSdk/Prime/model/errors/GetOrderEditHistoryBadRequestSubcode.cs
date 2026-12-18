@@ -29,10 +29,25 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetOrderEditHistoryBadRequestSubcode>))]
   public enum GetOrderEditHistoryBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The order_id field is missing from the request.
+    /// </summary>
     ORDER_ID_REQUIRED,
+    /// <summary>
+    /// The order_id provided is not a valid UUID.
+    /// </summary>
     ORDER_ID_INVALID,
+    /// <summary>
+    /// No order matching the given order_id was found for this portfolio.
+    /// </summary>
     ORDER_RESOURCE_NOT_FOUND
   }
 }

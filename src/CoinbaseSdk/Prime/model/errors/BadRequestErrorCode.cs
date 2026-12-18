@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<BadRequestErrorCode>))]
   public enum BadRequestErrorCode
   {
+    /// <summary>
+    /// One or more request fields are invalid or incompatible.
+    /// </summary>
     VALIDATION_ERROR,
+    /// <summary>
+    /// A required request field was not provided.
+    /// </summary>
     REQUIRED_FIELD_MISSING,
+    /// <summary>
+    /// The request could not be completed because a required precondition was not met.
+    /// </summary>
     FAILED_PRECONDITION
   }
 }

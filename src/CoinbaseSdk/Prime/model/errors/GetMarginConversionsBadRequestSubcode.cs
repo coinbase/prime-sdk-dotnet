@@ -29,13 +29,37 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetMarginConversionsBadRequestSubcode>))]
   public enum GetMarginConversionsBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The start_date field is required but was not provided.
+    /// </summary>
     FINANCING_START_DATE_REQUIRED,
+    /// <summary>
+    /// The end_date field is required but was not provided.
+    /// </summary>
     FINANCING_END_DATE_REQUIRED,
+    /// <summary>
+    /// The start_date value is not a valid RFC 3339 timestamp.
+    /// </summary>
     FINANCING_START_DATE_INVALID,
+    /// <summary>
+    /// The end_date value is not a valid RFC 3339 timestamp.
+    /// </summary>
     FINANCING_END_DATE_INVALID,
+    /// <summary>
+    /// One or more parameters in the margin conversions request are invalid, such as portfolio_id, start_date, or end_date.
+    /// </summary>
     MARGIN_CONVERSION_REQUEST_INVALID,
+    /// <summary>
+    /// The margin conversions request failed a precondition, such as the portfolio not being in a state that supports margin conversions.
+    /// </summary>
     MARGIN_CONVERSION_FAILED_PRECONDITION
   }
 }

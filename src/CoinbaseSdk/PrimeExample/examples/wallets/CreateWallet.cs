@@ -97,7 +97,7 @@ rootCommand.SetHandler((portfolioId, name, symbol, typeStr) =>
         {
             Name = name,
             Symbol = symbol,
-            Type = walletType
+            WalletType = walletType
         };
 
         PrettyPrinter.PrintResponse("CreateWalletRequest", request);

@@ -29,6 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ListOnchainAddressGroupsBadRequestSubcode>))]
   public enum ListOnchainAddressGroupsBadRequestSubcode
   {
-    PORTFOLIO_ID_REQUIRED
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
+    PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
+    PORTFOLIO_ID_INVALID
   }
 }

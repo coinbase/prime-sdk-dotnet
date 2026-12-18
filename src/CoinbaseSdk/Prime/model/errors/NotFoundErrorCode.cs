@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<NotFoundErrorCode>))]
   public enum NotFoundErrorCode
   {
+    /// <summary>
+    /// The requested resource could not be found.
+    /// </summary>
     RESOURCE_NOT_FOUND
   }
 }

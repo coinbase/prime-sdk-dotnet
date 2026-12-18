@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetBuyingPowerNotFoundSubcode>))]
   public enum GetBuyingPowerNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// No buying power data was found for the requested portfolio and currency pair.
+    /// </summary>
     BUYING_POWER_NOT_FOUND
   }
 }

@@ -20,9 +20,11 @@
 #:package Newtonsoft.Json@13.0.3
 
 using System.CommandLine;
+using System.Text.Json;
 using CoinbaseSdk.Prime.AdvancedTransfer;
 using CoinbaseSdk.Prime.Client;
 using CoinbaseSdk.Prime.Common;
+using CoinbaseSdk.Prime.Model;
 
 // Load environment variables
 DotNetEnv.Env.TraversePath().Load();
@@ -69,9 +71,12 @@ rootCommand.SetHandler((context) =>
         var client = CoinbasePrimeClient.FromEnv();
         var advancedTransferService = new AdvancedTransferService(client);
 
+        var parsedTransfer = JsonSerializer.Deserialize<AdvancedTransfer>(advancedTransfer)
+            ?? throw new ArgumentException("Invalid --advancedTransfer JSON.");
+
         var request = new CreateAdvancedTransferRequest.CreateAdvancedTransferRequestBuilder()
             .WithPortfolioId(portfolioId)
-            .WithAdvancedTransfer(advancedTransfer)
+            .WithAdvancedTransfer(parsedTransfer)
             .Build();
 
         PrettyPrinter.PrintResponse("CreateAdvancedTransferRequest", request);

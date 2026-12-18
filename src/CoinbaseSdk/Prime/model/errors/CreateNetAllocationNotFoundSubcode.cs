@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreateNetAllocationNotFoundSubcode>))]
   public enum CreateNetAllocationNotFoundSubcode
   {
+    /// <summary>
+    /// No portfolio was found matching the provided portfolio_id.
+    /// </summary>
     PORTFOLIO_NOT_FOUND,
+    /// <summary>
+    /// The requested allocation could not be found, either because it does not exist or because the orders being allocated could not be retrieved.
+    /// </summary>
     ALLOCATION_NOT_FOUND
   }
 }

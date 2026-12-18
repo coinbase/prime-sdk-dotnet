@@ -29,17 +29,53 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreateWalletTransferBadRequestSubcode>))]
   public enum CreateWalletTransferBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The wallet_id field is required but was not included in the request.
+    /// </summary>
     WALLET_ID_REQUIRED,
+    /// <summary>
+    /// The wallet_id field is not a valid UUID.
+    /// </summary>
     WALLET_ID_INVALID,
+    /// <summary>
+    /// The request contains an invalid argument for this wallet operation.
+    /// </summary>
     WALLET_REQUEST_INVALID,
+    /// <summary>
+    /// The wallet request failed a precondition, such as the wallet not being able to accept the requested action.
+    /// </summary>
     WALLET_FAILED_PRECONDITION,
+    /// <summary>
+    /// The amount field is required but was not provided.
+    /// </summary>
     WALLET_AMOUNT_REQUIRED,
+    /// <summary>
+    /// The idempotency_key field is required but was not provided.
+    /// </summary>
     WALLET_IDEMPOTENCY_KEY_REQUIRED,
+    /// <summary>
+    /// The idempotency_key field is not a valid UUID.
+    /// </summary>
     WALLET_IDEMPOTENCY_KEY_INVALID,
+    /// <summary>
+    /// The currency_symbol field is required but was not provided.
+    /// </summary>
     WALLET_CURRENCY_SYMBOL_REQUIRED,
+    /// <summary>
+    /// The destination wallet ID is required for an internal wallet transfer.
+    /// </summary>
     WALLET_TRANSFER_DESTINATION_REQUIRED,
+    /// <summary>
+    /// The destination wallet ID is not a valid UUID, or is the same as the source wallet_id.
+    /// </summary>
     WALLET_TRANSFER_DESTINATION_INVALID
   }
 }

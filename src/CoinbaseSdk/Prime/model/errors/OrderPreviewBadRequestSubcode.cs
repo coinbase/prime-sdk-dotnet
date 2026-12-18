@@ -29,29 +29,105 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<OrderPreviewBadRequestSubcode>))]
   public enum OrderPreviewBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The requested currency pair is not valid or not supported for buying power.
+    /// </summary>
     BUYING_POWER_CURRENCY_INVALID,
+    /// <summary>
+    /// The buying power request failed a precondition, such as the portfolio not being in a state that supports the requested currency pair.
+    /// </summary>
     BUYING_POWER_FAILED_PRECONDITION,
+    /// <summary>
+    /// The order request failed validation, such as an invalid stp_id, price, size, or commission_rate.
+    /// </summary>
     ORDER_REQUEST_INVALID,
+    /// <summary>
+    /// Orders of type BLOCK cannot be created or previewed through this endpoint.
+    /// </summary>
     ORDER_TYPE_BLOCK_UNSUPPORTED,
+    /// <summary>
+    /// Orders of type RFQ cannot be created or previewed through this endpoint. Use the RFQ (/rfq) and accept quote (/accept_quote) endpoints instead.
+    /// </summary>
     ORDER_TYPE_RFQ_UNSUPPORTED,
+    /// <summary>
+    /// The FILL_OR_KILL time-in-force is not enabled for this portfolio.
+    /// </summary>
     ORDER_FOK_NOT_ENABLED,
+    /// <summary>
+    /// STOP_LIMIT orders are not enabled for this portfolio.
+    /// </summary>
     ORDER_STOP_LIMIT_NOT_ENABLED,
+    /// <summary>
+    /// PEG orders are not enabled for this portfolio.
+    /// </summary>
     ORDER_PEG_NOT_ENABLED,
+    /// <summary>
+    /// An order with this client_order_id already exists. Use a unique client_order_id for each new order.
+    /// </summary>
     ORDER_DUPLICATE_CLIENT_ORDER_ID,
+    /// <summary>
+    /// The order was rejected during processing and was not placed.
+    /// </summary>
     ORDER_REJECTED,
+    /// <summary>
+    /// The product_id is not a valid or currently tradable product for this request.
+    /// </summary>
     ORDER_PRODUCT_ID_INVALID,
+    /// <summary>
+    /// The order request could not be completed because a required precondition was not met, for example an account needed to process the order could not be found or created.
+    /// </summary>
     ORDER_FAILED_PRECONDITION,
+    /// <summary>
+    /// The side field is not a supported order side. Specify BUY or SELL.
+    /// </summary>
     ORDER_SIDE_INVALID,
+    /// <summary>
+    /// The order size is missing. Specify either base_quantity or quote_value.
+    /// </summary>
     ORDER_SIZE_REQUIRED,
+    /// <summary>
+    /// The order size is invalid, either because it could not be parsed as a number or because both base_quantity and quote_value were specified.
+    /// </summary>
     ORDER_SIZE_INVALID,
+    /// <summary>
+    /// The display size is invalid, either because both display size fields were specified or because the display size field does not match the currency of the order size.
+    /// </summary>
     ORDER_DISPLAY_SIZE_INVALID,
+    /// <summary>
+    /// The order price is invalid, either because limit_price could not be parsed as a number or because a limit price was supplied for a market order.
+    /// </summary>
     ORDER_PRICE_INVALID,
+    /// <summary>
+    /// The stop_price for a STOP_LIMIT order is missing or could not be parsed as a number.
+    /// </summary>
     ORDER_STOP_PRICE_INVALID,
+    /// <summary>
+    /// The time_in_force value is not compatible with the requested order type or post-only flag.
+    /// </summary>
     ORDER_TIME_IN_FORCE_INVALID,
+    /// <summary>
+    /// The order is missing a start_time or end_time required for its order type or time-in-force.
+    /// </summary>
     ORDER_TIME_RANGE_INVALID,
-    ORDER_PEG_OFFSET_TYPE_INVALID
+    /// <summary>
+    /// The peg_offset_type is not a supported value for a PEG order.
+    /// </summary>
+    ORDER_PEG_OFFSET_TYPE_INVALID,
+    /// <summary>
+    /// SPREAD orders are not enabled for this portfolio.
+    /// </summary>
+    ORDER_SPREAD_NOT_ENABLED
   }
 }

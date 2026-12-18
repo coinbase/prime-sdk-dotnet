@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<TooManyRequestsErrorCode>))]
   public enum TooManyRequestsErrorCode
   {
+    /// <summary>
+    /// You have exceeded the request rate limit. Reduce your request rate and retry after a backoff period.
+    /// </summary>
     RATE_LIMIT_EXCEEDED
   }
 }

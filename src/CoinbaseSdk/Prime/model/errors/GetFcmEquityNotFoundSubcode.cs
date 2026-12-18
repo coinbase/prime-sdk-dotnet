@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetFcmEquityNotFoundSubcode>))]
   public enum GetFcmEquityNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// No end-of-day equity data was found for the futures account associated with the given entity_id.
+    /// </summary>
     FCM_EQUITY_NOT_FOUND
   }
 }

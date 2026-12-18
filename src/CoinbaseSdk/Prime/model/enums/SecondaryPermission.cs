@@ -30,7 +30,7 @@ namespace CoinbaseSdk.Prime.Model.Enums
   /// - SECONDARY_PERMISSION_UNKNOWN: nil value.
   /// - VIDEO_APPROVER: A video approver.
   /// - TEAM_APPROVER: A team approver.
-  /// - WEB3_SIGNER: A web3 signer.
+  /// - WEB3_SIGNER: A web3/onchain signer.
   /// </summary>
   [JsonConverter(typeof(JsonStringEnumConverter<SecondaryPermission>))]
   public enum SecondaryPermission
@@ -44,7 +44,7 @@ namespace CoinbaseSdk.Prime.Model.Enums
     /// </summary>
     TEAM_APPROVER,
     /// <summary>
-    /// A web3 signer.
+    /// A web3/onchain signer.
     /// </summary>
     WEB3_SIGNER
   }

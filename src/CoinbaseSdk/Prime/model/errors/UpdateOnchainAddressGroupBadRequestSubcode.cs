@@ -29,6 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<UpdateOnchainAddressGroupBadRequestSubcode>))]
   public enum UpdateOnchainAddressGroupBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
+    PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
+    PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The onchain address group create, update, or delete request contained invalid data and could not be processed.
+    /// </summary>
     ONCHAIN_ADDRESS_GROUP_REQUEST_INVALID
   }
 }

@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ListTransactionValidatorsBadRequestSubcode>))]
   public enum ListTransactionValidatorsBadRequestSubcode
   {
+    /// <summary>
+    /// The transaction does not support the requested operation, such as submitting travel rule data for a transaction that is not a deposit.
+    /// </summary>
     TRANSACTION_TYPE_UNSUPPORTED,
+    /// <summary>
+    /// One or more values in transaction_ids are missing, exceed the maximum allowed count, or are not valid UUIDs.
+    /// </summary>
     TRANSACTION_IDS_INVALID,
+    /// <summary>
+    /// One or more request parameters, such as portfolio_id, transaction_ids, cursor, or limit, failed validation.
+    /// </summary>
     TRANSACTION_PARAMS_INVALID
   }
 }

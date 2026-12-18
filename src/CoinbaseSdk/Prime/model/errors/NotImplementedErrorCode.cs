@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<NotImplementedErrorCode>))]
   public enum NotImplementedErrorCode
   {
+    /// <summary>
+    /// This endpoint or operation is not yet implemented.
+    /// </summary>
     NOT_IMPLEMENTED
   }
 }

@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreateConversionNotFoundSubcode>))]
   public enum CreateConversionNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// The wallet identified by wallet_id or destination could not be found, or does not belong to the specified portfolio_id.
+    /// </summary>
     CONVERSION_WALLET_NOT_FOUND
   }
 }

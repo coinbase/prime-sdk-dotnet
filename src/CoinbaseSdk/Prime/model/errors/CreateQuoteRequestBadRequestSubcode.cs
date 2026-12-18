@@ -29,21 +29,69 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreateQuoteRequestBadRequestSubcode>))]
   public enum CreateQuoteRequestBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The requested currency pair is not valid or not supported for buying power.
+    /// </summary>
     BUYING_POWER_CURRENCY_INVALID,
+    /// <summary>
+    /// The buying power request failed a precondition, such as the portfolio not being in a state that supports the requested currency pair.
+    /// </summary>
     BUYING_POWER_FAILED_PRECONDITION,
+    /// <summary>
+    /// The order request failed validation, such as an invalid stp_id, price, size, or commission_rate.
+    /// </summary>
     ORDER_REQUEST_INVALID,
+    /// <summary>
+    /// The product_id is not a valid or currently tradable product for this request.
+    /// </summary>
     ORDER_PRODUCT_ID_INVALID,
+    /// <summary>
+    /// The order request could not be completed because a required precondition was not met, for example an account needed to process the order could not be found or created.
+    /// </summary>
     ORDER_FAILED_PRECONDITION,
+    /// <summary>
+    /// The product_id field is required for this request.
+    /// </summary>
     ORDER_PRODUCT_ID_REQUIRED,
+    /// <summary>
+    /// The side field is required and was not provided.
+    /// </summary>
     ORDER_SIDE_REQUIRED,
+    /// <summary>
+    /// No order matching the given order_id was found for this portfolio.
+    /// </summary>
     ORDER_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// The side field is not a supported order side. Specify BUY or SELL.
+    /// </summary>
     ORDER_SIDE_INVALID,
+    /// <summary>
+    /// The order size is invalid, either because it could not be parsed as a number or because both base_quantity and quote_value were specified.
+    /// </summary>
     ORDER_SIZE_INVALID,
+    /// <summary>
+    /// The order price is invalid, either because limit_price could not be parsed as a number or because a limit price was supplied for a market order.
+    /// </summary>
     ORDER_PRICE_INVALID,
+    /// <summary>
+    /// The client_quote_id field is required for a quote request.
+    /// </summary>
     ORDER_CLIENT_QUOTE_ID_REQUIRED,
+    /// <summary>
+    /// The quote_duration_ms field is outside the allowed range.
+    /// </summary>
     ORDER_QUOTE_DURATION_INVALID
   }
 }

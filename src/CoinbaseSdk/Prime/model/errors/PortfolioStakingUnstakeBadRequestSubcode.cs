@@ -29,22 +29,73 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<PortfolioStakingUnstakeBadRequestSubcode>))]
   public enum PortfolioStakingUnstakeBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The external_id field is not valid UTF-8, or exceeds 255 bytes.
+    /// </summary>
     WALLET_EXTERNAL_ID_INVALID,
+    /// <summary>
+    /// The staking, unstaking, or claim-rewards request contained an invalid parameter, such as an unsupported amount, address, option, or allocation.
+    /// </summary>
     STAKING_REQUEST_INVALID,
+    /// <summary>
+    /// The requested currency or wallet's asset is not supported for this staking operation.
+    /// </summary>
     STAKING_CURRENCY_UNSUPPORTED,
+    /// <summary>
+    /// The amount field is required but was not provided.
+    /// </summary>
     STAKING_AMOUNT_REQUIRED,
+    /// <summary>
+    /// The amount field is not a valid positive decimal number, or does not match the sum of the provided validator allocation amounts.
+    /// </summary>
     STAKING_AMOUNT_INVALID,
+    /// <summary>
+    /// The requested unstake amount is greater than the wallet's, validator's, or portfolio's available unbondable balance.
+    /// </summary>
     STAKING_AMOUNT_EXCEEDS_UNBONDABLE_BALANCE,
+    /// <summary>
+    /// No wallet eligible for staking or unstaking was found for the given portfolio_id and currency_symbol.
+    /// </summary>
     STAKING_NO_ELIGIBLE_WALLETS,
+    /// <summary>
+    /// No balance could be found for the requested currency_symbol on this portfolio.
+    /// </summary>
     STAKING_BALANCE_NOT_FOUND,
+    /// <summary>
+    /// No unbondable balance is currently available for the specified validator_provider on this portfolio and currency.
+    /// </summary>
     STAKING_PROVIDER_NO_UNBONDABLE_BALANCE,
+    /// <summary>
+    /// The idempotency_key field is required for this staking or unstaking operation.
+    /// </summary>
     STAKING_IDEMPOTENCY_KEY_REQUIRED,
+    /// <summary>
+    /// The idempotency_key provided is not a valid UUID.
+    /// </summary>
     STAKING_IDEMPOTENCY_KEY_INVALID,
+    /// <summary>
+    /// The currency_symbol field is required for this staking or unstaking operation.
+    /// </summary>
     STAKING_CURRENCY_SYMBOL_REQUIRED,
+    /// <summary>
+    /// The amount and validator_provider fields are mutually exclusive; specify at most one.
+    /// </summary>
     STAKING_AMOUNT_VALIDATOR_PROVIDER_CONFLICT,
+    /// <summary>
+    /// The validator_provider field is required for a provider-scoped unstake request.
+    /// </summary>
     STAKING_VALIDATOR_PROVIDER_REQUIRED,
+    /// <summary>
+    /// The validator_provider value provided is not a supported provider.
+    /// </summary>
     STAKING_VALIDATOR_PROVIDER_NOT_SUPPORTED
   }
 }

@@ -29,11 +29,29 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<SubmitDepositTravelRuleDataBadRequestSubcode>))]
   public enum SubmitDepositTravelRuleDataBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The transaction does not support the requested operation, such as submitting travel rule data for a transaction that is not a deposit.
+    /// </summary>
     TRANSACTION_TYPE_UNSUPPORTED,
+    /// <summary>
+    /// The originator or beneficiary information provided for the travel rule submission is missing or fails identity validation.
+    /// </summary>
     TRANSACTION_TRAVEL_RULE_PARTY_INVALID,
+    /// <summary>
+    /// The transaction_id field is required but was not provided.
+    /// </summary>
     TRANSACTION_ID_REQUIRED,
+    /// <summary>
+    /// The transaction_id field is not a valid UUID.
+    /// </summary>
     TRANSACTION_ID_INVALID
   }
 }

@@ -50,6 +50,14 @@ namespace CoinbaseSdk.Prime.Model
     /// Pending transfers affecting spot equity.
     /// </summary>
     public string? PendingTransfers { get; set; }
+    /// <summary>
+    /// Equity contribution from FX positions.
+    /// </summary>
+    public string? FxBalance { get; set; }
+    /// <summary>
+    /// Equity contribution from non-USDC stablecoins. USDC is included in cash_balance.
+    /// </summary>
+    public string? StablecoinBalance { get; set; }
     public CrossMarginPrimeSpotEquityBreakdown() { }
 
     public CrossMarginPrimeSpotEquityBreakdown(Builder builder)
@@ -59,6 +67,8 @@ namespace CoinbaseSdk.Prime.Model
       this.ShortMarketValue = builder.shortMarketValue;
       this.ShortCollateral = builder.shortCollateral;
       this.PendingTransfers = builder.pendingTransfers;
+      this.FxBalance = builder.fxBalance;
+      this.StablecoinBalance = builder.stablecoinBalance;
     }
 
     public class Builder
@@ -69,6 +79,8 @@ namespace CoinbaseSdk.Prime.Model
       internal string? shortMarketValue;
       internal string? shortCollateral;
       internal string? pendingTransfers;
+      internal string? fxBalance;
+      internal string? stablecoinBalance;
 #pragma warning restore SA1307, SA1401
       public Builder WithCashBalance(string? cashBalance)
       {
@@ -93,6 +105,16 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithPendingTransfers(string? pendingTransfers)
       {
         this.pendingTransfers = pendingTransfers;
+        return this;
+      }
+      public Builder WithFxBalance(string? fxBalance)
+      {
+        this.fxBalance = fxBalance;
+        return this;
+      }
+      public Builder WithStablecoinBalance(string? stablecoinBalance)
+      {
+        this.stablecoinBalance = stablecoinBalance;
         return this;
       }
       public CrossMarginPrimeSpotEquityBreakdown Build()

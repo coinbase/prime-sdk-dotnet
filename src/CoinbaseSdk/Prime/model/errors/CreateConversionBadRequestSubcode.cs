@@ -29,14 +29,41 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreateConversionBadRequestSubcode>))]
   public enum CreateConversionBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The wallet_id field is not a valid UUID.
+    /// </summary>
     WALLET_ID_INVALID,
+    /// <summary>
+    /// The destination field is not a valid UUID.
+    /// </summary>
     CONVERSION_DESTINATION_INVALID,
+    /// <summary>
+    /// The idempotency_key field is not a valid UUID.
+    /// </summary>
     CONVERSION_IDEMPOTENCY_KEY_INVALID,
+    /// <summary>
+    /// The amount field is not a valid decimal number.
+    /// </summary>
     CONVERSION_AMOUNT_INVALID,
+    /// <summary>
+    /// The source_symbol field is required but was not provided.
+    /// </summary>
     CONVERSION_SOURCE_SYMBOL_REQUIRED,
+    /// <summary>
+    /// The destination field is required but was not provided.
+    /// </summary>
     CONVERSION_DESTINATION_REQUIRED,
+    /// <summary>
+    /// The conversion request was rejected as invalid, for example due to an unsupported asset pair or a duplicate transaction.
+    /// </summary>
     CONVERSION_REQUEST_INVALID,
+    /// <summary>
+    /// The conversion could not be completed because a required condition was not met, such as insufficient available balance in the source wallet.
+    /// </summary>
     CONVERSION_FAILED_PRECONDITION
   }
 }

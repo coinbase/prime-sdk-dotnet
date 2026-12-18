@@ -29,9 +29,21 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetTransactionBadRequestSubcode>))]
   public enum GetTransactionBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The transaction_id field is required but was not provided.
+    /// </summary>
     TRANSACTION_ID_REQUIRED,
+    /// <summary>
+    /// The transaction_id field is not a valid UUID.
+    /// </summary>
     TRANSACTION_ID_INVALID
   }
 }

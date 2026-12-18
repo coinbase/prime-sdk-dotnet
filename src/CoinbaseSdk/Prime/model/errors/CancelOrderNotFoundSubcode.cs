@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CancelOrderNotFoundSubcode>))]
   public enum CancelOrderNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// No order was found matching the provided order_id.
+    /// </summary>
     ORDER_NOT_FOUND
   }
 }

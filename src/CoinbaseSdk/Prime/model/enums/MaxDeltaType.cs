@@ -27,13 +27,25 @@ namespace CoinbaseSdk.Prime.Model.Enums
   using System.Text.Json.Serialization;
 
   /// <summary>
-  /// RewardsRateTierType describes what a rewards rate tier is scoped by.
+  /// - UNKNOWN_MAX_DELTA_TYPE: nil value.
+  /// - MAX_DELTA_TYPE_SPOT: Absolute size in spot base units. Not accepted for a calendar spread (two futures).
+  /// - MAX_DELTA_TYPE_PERCENT: Percentage of the order size.
+  /// - MAX_DELTA_TYPE_CONTRACT: Absolute number of futures contracts.
   /// </summary>
-  [JsonConverter(typeof(JsonStringEnumConverter<BetaRewardsRateTierType>))]
-  public enum BetaRewardsRateTierType
+  [JsonConverter(typeof(JsonStringEnumConverter<MaxDeltaType>))]
+  public enum MaxDeltaType
   {
-    REWARDS_RATE_TIER_TYPE_BALANCE,
-    REWARDS_RATE_TIER_TYPE_OPEN_INTEREST,
-    REWARDS_RATE_TIER_TYPE_PERCENT_VOLUME
+    /// <summary>
+    /// Absolute size in spot base units. Not accepted for a calendar spread (two futures).
+    /// </summary>
+    MAX_DELTA_TYPE_SPOT,
+    /// <summary>
+    /// Percentage of the order size.
+    /// </summary>
+    MAX_DELTA_TYPE_PERCENT,
+    /// <summary>
+    /// Absolute number of futures contracts.
+    /// </summary>
+    MAX_DELTA_TYPE_CONTRACT
   }
 }
