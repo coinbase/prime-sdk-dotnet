@@ -27,14 +27,14 @@ namespace CoinbaseSdk.Prime.Model.Enums
   using System.Text.Json.Serialization;
 
   /// <summary>
-  /// WebhookHealthStatus describes the current delivery health of a subscription.
+  /// WebhookDeliveryStatus describes the delivery state of a webhook event.
   /// </summary>
-  [JsonConverter(typeof(JsonStringEnumConverter<BetaWebhookHealthStatus>))]
-  public enum BetaWebhookHealthStatus
+  [JsonConverter(typeof(JsonStringEnumConverter<WebhookDeliveryStatus>))]
+  public enum WebhookDeliveryStatus
   {
-    WEBHOOK_HEALTH_STATUS_HEALTHY,
-    WEBHOOK_HEALTH_STATUS_DEGRADED,
-    WEBHOOK_HEALTH_STATUS_FAILING,
-    WEBHOOK_HEALTH_STATUS_DISABLED
+    WEBHOOK_DELIVERY_STATUS_DELIVERED,
+    WEBHOOK_DELIVERY_STATUS_RETRYING,
+    WEBHOOK_DELIVERY_STATUS_FAILED,
+    WEBHOOK_DELIVERY_STATUS_PENDING
   }
 }

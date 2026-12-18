@@ -26,7 +26,7 @@ namespace CoinbaseSdk.Prime.Webhooks
   {
     public string? SubscriptionId { get; set; }
 
-    public BetaWebhookHealthStatus? HealthStatus { get; set; }
+    public WebhookHealthStatus? HealthStatus { get; set; }
 
     public string? TotalEvents { get; set; }
 
@@ -42,9 +42,9 @@ namespace CoinbaseSdk.Prime.Webhooks
 
     public string? P99LatencyMs { get; set; }
 
-    public BetaWebhookEventTypeStats[] EventTypeBreakdown { get; set; } = [];
+    public WebhookEventTypeStats[] EventTypeBreakdown { get; set; } = [];
 
-    public BetaWebhookRecentFailure[] RecentFailures { get; set; } = [];
+    public WebhookRecentFailure[] RecentFailures { get; set; } = [];
 
     public string? InProgress { get; set; }
 

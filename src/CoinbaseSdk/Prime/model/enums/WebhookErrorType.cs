@@ -29,8 +29,8 @@ namespace CoinbaseSdk.Prime.Model.Enums
   /// <summary>
   /// WebhookErrorType classifies the outcome of a webhook delivery attempt.
   /// </summary>
-  [JsonConverter(typeof(JsonStringEnumConverter<BetaWebhookErrorType>))]
-  public enum BetaWebhookErrorType
+  [JsonConverter(typeof(JsonStringEnumConverter<WebhookErrorType>))]
+  public enum WebhookErrorType
   {
     WEBHOOK_ERROR_TYPE_SUCCESS,
     WEBHOOK_ERROR_TYPE_HTTP_4XX,

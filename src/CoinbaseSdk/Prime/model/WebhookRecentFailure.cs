@@ -29,7 +29,7 @@ namespace CoinbaseSdk.Prime.Model
   /// WebhookRecentFailure identifies a recent failed delivery attempt.
   /// </summary>
 
-  public class BetaWebhookRecentFailure
+  public class WebhookRecentFailure
   {
     public string? DeliveryId { get; set; }
     public string? SubscriptionId { get; set; }
@@ -38,12 +38,12 @@ namespace CoinbaseSdk.Prime.Model
     /// <summary>
     /// WebhookErrorType classifies the outcome of a webhook delivery attempt.
     /// </summary>
-    public BetaWebhookErrorType? ErrorType { get; set; }
+    public WebhookErrorType? ErrorType { get; set; }
     public int? AttemptNumber { get; set; }
     public DateTime? AttemptedAt { get; set; }
-    public BetaWebhookRecentFailure() { }
+    public WebhookRecentFailure() { }
 
-    public BetaWebhookRecentFailure(Builder builder)
+    public WebhookRecentFailure(Builder builder)
     {
       this.DeliveryId = builder.deliveryId;
       this.SubscriptionId = builder.subscriptionId;
@@ -61,7 +61,7 @@ namespace CoinbaseSdk.Prime.Model
       internal string? subscriptionId;
       internal string? eventId;
       internal string? eventType;
-      internal BetaWebhookErrorType? errorType;
+      internal WebhookErrorType? errorType;
       internal int? attemptNumber;
       internal DateTime? attemptedAt;
 #pragma warning restore SA1307, SA1401
@@ -85,7 +85,7 @@ namespace CoinbaseSdk.Prime.Model
         this.eventType = eventType;
         return this;
       }
-      public Builder WithErrorType(BetaWebhookErrorType? errorType)
+      public Builder WithErrorType(WebhookErrorType? errorType)
       {
         this.errorType = errorType;
         return this;
@@ -100,9 +100,9 @@ namespace CoinbaseSdk.Prime.Model
         this.attemptedAt = attemptedAt;
         return this;
       }
-      public BetaWebhookRecentFailure Build()
+      public WebhookRecentFailure Build()
       {
-        return new BetaWebhookRecentFailure(this);
+        return new WebhookRecentFailure(this);
       }
     }
   }

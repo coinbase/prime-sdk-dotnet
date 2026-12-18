@@ -28,14 +28,14 @@ namespace CoinbaseSdk.Prime.Model
   /// WebhookEventType describes a registered webhook event customers can subscribe to.
   /// </summary>
 
-  public class BetaWebhookEventType
+  public class WebhookEventType
   {
     public string? Name { get; set; }
     public string? DomainObject { get; set; }
     public string? Description { get; set; }
-    public BetaWebhookEventType() { }
+    public WebhookEventType() { }
 
-    public BetaWebhookEventType(Builder builder)
+    public WebhookEventType(Builder builder)
     {
       this.Name = builder.name;
       this.DomainObject = builder.domainObject;
@@ -64,9 +64,9 @@ namespace CoinbaseSdk.Prime.Model
         this.description = description;
         return this;
       }
-      public BetaWebhookEventType Build()
+      public WebhookEventType Build()
       {
-        return new BetaWebhookEventType(this);
+        return new WebhookEventType(this);
       }
     }
   }

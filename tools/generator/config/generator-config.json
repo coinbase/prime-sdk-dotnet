@@ -8,6 +8,7 @@
   "filePathReplacements": {
     "CoinbaseCustodyApiActivityType": "CustodyActivityType",
     "CoinbasePublicRestApiActivityType": "PrimeActivityType",
+    "CoinbasePublicRestApiBeta": "",
     "rFQ": "RFQ",
     "FcmFuturesSweep": "FuturesSweep"
   },
@@ -16,6 +17,8 @@
     "coinbasePublicRestApiActivityType": "PrimeActivityType",
     "CoinbaseCustodyApiActivityType": "CustodyActivityType",
     "CoinbasePublicRestApiActivityType": "PrimeActivityType",
+    "CoinbasePublicRestApiBeta": "",
+    "coinbasePublicRestApiBeta": "",
     "CoinbasePublicRestApi": "",
     "coinbasePublicRestApi": "",
     "PrimeRESTAPI": "",

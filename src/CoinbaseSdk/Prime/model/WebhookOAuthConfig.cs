@@ -25,22 +25,20 @@
 namespace CoinbaseSdk.Prime.Model
 {
   /// <summary>
-  /// WebhookOAuthConfigInput supplies OAuth credentials and scopes for a subscription.
+  /// WebhookOAuthConfig describes a subscription's OAuth configuration without its client secret.
   /// </summary>
 
-  public class BetaWebhookOAuthConfigInput
+  public class WebhookOAuthConfig
   {
     public string? TokenUrl { get; set; }
     public string? ClientId { get; set; }
-    public string? ClientSecret { get; set; }
     public List<string>? Scopes { get; set; }
-    public BetaWebhookOAuthConfigInput() { }
+    public WebhookOAuthConfig() { }
 
-    public BetaWebhookOAuthConfigInput(Builder builder)
+    public WebhookOAuthConfig(Builder builder)
     {
       this.TokenUrl = builder.tokenUrl;
       this.ClientId = builder.clientId;
-      this.ClientSecret = builder.clientSecret;
       this.Scopes = builder.scopes;
     }
 
@@ -49,7 +47,6 @@ namespace CoinbaseSdk.Prime.Model
 #pragma warning disable SA1307, SA1401
       internal string? tokenUrl;
       internal string? clientId;
-      internal string? clientSecret;
       internal List<string>? scopes;
 #pragma warning restore SA1307, SA1401
       public Builder WithTokenUrl(string? tokenUrl)
@@ -62,19 +59,14 @@ namespace CoinbaseSdk.Prime.Model
         this.clientId = clientId;
         return this;
       }
-      public Builder WithClientSecret(string? clientSecret)
-      {
-        this.clientSecret = clientSecret;
-        return this;
-      }
       public Builder WithScopes(List<string>? scopes)
       {
         this.scopes = scopes;
         return this;
       }
-      public BetaWebhookOAuthConfigInput Build()
+      public WebhookOAuthConfig Build()
       {
-        return new BetaWebhookOAuthConfigInput(this);
+        return new WebhookOAuthConfig(this);
       }
     }
   }

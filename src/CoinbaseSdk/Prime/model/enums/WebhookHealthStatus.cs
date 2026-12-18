@@ -27,13 +27,14 @@ namespace CoinbaseSdk.Prime.Model.Enums
   using System.Text.Json.Serialization;
 
   /// <summary>
-  /// RewardsRateTierType describes what a rewards rate tier is scoped by.
+  /// WebhookHealthStatus describes the current delivery health of a subscription.
   /// </summary>
-  [JsonConverter(typeof(JsonStringEnumConverter<BetaRewardsRateTierType>))]
-  public enum BetaRewardsRateTierType
+  [JsonConverter(typeof(JsonStringEnumConverter<WebhookHealthStatus>))]
+  public enum WebhookHealthStatus
   {
-    REWARDS_RATE_TIER_TYPE_BALANCE,
-    REWARDS_RATE_TIER_TYPE_OPEN_INTEREST,
-    REWARDS_RATE_TIER_TYPE_PERCENT_VOLUME
+    WEBHOOK_HEALTH_STATUS_HEALTHY,
+    WEBHOOK_HEALTH_STATUS_DEGRADED,
+    WEBHOOK_HEALTH_STATUS_FAILING,
+    WEBHOOK_HEALTH_STATUS_DISABLED
   }
 }

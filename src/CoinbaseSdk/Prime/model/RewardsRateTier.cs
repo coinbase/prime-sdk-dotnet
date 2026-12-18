@@ -29,7 +29,7 @@ namespace CoinbaseSdk.Prime.Model
   /// RewardsRateTier is a single tier in the rewards rate card.
   /// </summary>
 
-  public class BetaRewardsRateTier
+  public class RewardsRateTier
   {
     /// <summary>
     /// Rate for this tier.
@@ -46,10 +46,10 @@ namespace CoinbaseSdk.Prime.Model
     /// <summary>
     /// RewardsRateTierType describes what a rewards rate tier is scoped by.
     /// </summary>
-    public BetaRewardsRateTierType? CriteriaType { get; set; }
-    public BetaRewardsRateTier() { }
+    public RewardsRateTierType? CriteriaType { get; set; }
+    public RewardsRateTier() { }
 
-    public BetaRewardsRateTier(Builder builder)
+    public RewardsRateTier(Builder builder)
     {
       this.Rate = builder.rate;
       this.LowerLimit = builder.lowerLimit;
@@ -63,7 +63,7 @@ namespace CoinbaseSdk.Prime.Model
       internal string? rate;
       internal string? lowerLimit;
       internal string? upperLimit;
-      internal BetaRewardsRateTierType? criteriaType;
+      internal RewardsRateTierType? criteriaType;
 #pragma warning restore SA1307, SA1401
       public Builder WithRate(string? rate)
       {
@@ -80,14 +80,14 @@ namespace CoinbaseSdk.Prime.Model
         this.upperLimit = upperLimit;
         return this;
       }
-      public Builder WithCriteriaType(BetaRewardsRateTierType? criteriaType)
+      public Builder WithCriteriaType(RewardsRateTierType? criteriaType)
       {
         this.criteriaType = criteriaType;
         return this;
       }
-      public BetaRewardsRateTier Build()
+      public RewardsRateTier Build()
       {
-        return new BetaRewardsRateTier(this);
+        return new RewardsRateTier(this);
       }
     }
   }

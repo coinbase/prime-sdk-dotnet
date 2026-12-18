@@ -30,9 +30,9 @@ namespace CoinbaseSdk.Prime.Webhooks
 
     public string? SubscriptionId { get; set; }
 
-    public BetaWebhookDeliveryStatus? DeliveryStatus { get; set; }
+    public WebhookDeliveryStatus? DeliveryStatus { get; set; }
 
-    public BetaWebhookDeliveryAttempt[] Attempts { get; set; } = [];
+    public WebhookDeliveryAttempt[] Attempts { get; set; } = [];
 
     public string? EventPayload { get; set; }
 

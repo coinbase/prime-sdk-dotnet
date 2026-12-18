@@ -28,7 +28,7 @@ namespace CoinbaseSdk.Prime.Model
   /// WebhookEventTypeStats contains aggregated delivery statistics for one event type.
   /// </summary>
 
-  public class BetaWebhookEventTypeStats
+  public class WebhookEventTypeStats
   {
     public string? EventType { get; set; }
     public string? Total { get; set; }
@@ -37,9 +37,9 @@ namespace CoinbaseSdk.Prime.Model
     public string? AvgLatencyMs { get; set; }
     public string? Failed { get; set; }
     public string? InProgress { get; set; }
-    public BetaWebhookEventTypeStats() { }
+    public WebhookEventTypeStats() { }
 
-    public BetaWebhookEventTypeStats(Builder builder)
+    public WebhookEventTypeStats(Builder builder)
     {
       this.EventType = builder.eventType;
       this.Total = builder.total;
@@ -96,9 +96,9 @@ namespace CoinbaseSdk.Prime.Model
         this.inProgress = inProgress;
         return this;
       }
-      public BetaWebhookEventTypeStats Build()
+      public WebhookEventTypeStats Build()
       {
-        return new BetaWebhookEventTypeStats(this);
+        return new WebhookEventTypeStats(this);
       }
     }
   }

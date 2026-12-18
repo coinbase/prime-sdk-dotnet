@@ -29,7 +29,7 @@ namespace CoinbaseSdk.Prime.Model
   /// WebhookDeliveryAttempt records the outcome and timing of an individual delivery attempt.
   /// </summary>
 
-  public class BetaWebhookDeliveryAttempt
+  public class WebhookDeliveryAttempt
   {
     public string? DeliveryAttemptId { get; set; }
     public string? DeliveryId { get; set; }
@@ -39,12 +39,12 @@ namespace CoinbaseSdk.Prime.Model
     /// <summary>
     /// WebhookErrorType classifies the outcome of a webhook delivery attempt.
     /// </summary>
-    public BetaWebhookErrorType? ErrorType { get; set; }
+    public WebhookErrorType? ErrorType { get; set; }
     public string? ErrorMessage { get; set; }
     public DateTime? AttemptedAt { get; set; }
-    public BetaWebhookDeliveryAttempt() { }
+    public WebhookDeliveryAttempt() { }
 
-    public BetaWebhookDeliveryAttempt(Builder builder)
+    public WebhookDeliveryAttempt(Builder builder)
     {
       this.DeliveryAttemptId = builder.deliveryAttemptId;
       this.DeliveryId = builder.deliveryId;
@@ -64,7 +64,7 @@ namespace CoinbaseSdk.Prime.Model
       internal int? attemptNumber;
       internal int? statusCode;
       internal int? latencyMs;
-      internal BetaWebhookErrorType? errorType;
+      internal WebhookErrorType? errorType;
       internal string? errorMessage;
       internal DateTime? attemptedAt;
 #pragma warning restore SA1307, SA1401
@@ -93,7 +93,7 @@ namespace CoinbaseSdk.Prime.Model
         this.latencyMs = latencyMs;
         return this;
       }
-      public Builder WithErrorType(BetaWebhookErrorType? errorType)
+      public Builder WithErrorType(WebhookErrorType? errorType)
       {
         this.errorType = errorType;
         return this;
@@ -108,9 +108,9 @@ namespace CoinbaseSdk.Prime.Model
         this.attemptedAt = attemptedAt;
         return this;
       }
-      public BetaWebhookDeliveryAttempt Build()
+      public WebhookDeliveryAttempt Build()
       {
-        return new BetaWebhookDeliveryAttempt(this);
+        return new WebhookDeliveryAttempt(this);
       }
     }
   }

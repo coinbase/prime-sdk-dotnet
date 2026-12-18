@@ -23,7 +23,7 @@ namespace CoinbaseSdk.Prime.Webhooks
   /// </summary>
   public class CreateWebhookSubscriptionResponse
   {
-    public BetaWebhookSubscription Subscription { get; set; }
+    public WebhookSubscription Subscription { get; set; }
 
     public string? HmacSecret { get; set; }
 

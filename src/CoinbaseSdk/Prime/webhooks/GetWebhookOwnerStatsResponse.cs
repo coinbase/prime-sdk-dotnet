@@ -33,9 +33,9 @@ namespace CoinbaseSdk.Prime.Webhooks
 
     public string? AvgLatencyMs { get; set; }
 
-    public BetaWebhookSubscriptionSummary[] Subscriptions { get; set; } = [];
+    public WebhookSubscriptionSummary[] Subscriptions { get; set; } = [];
 
-    public BetaWebhookRecentFailure[] RecentFailures { get; set; } = [];
+    public WebhookRecentFailure[] RecentFailures { get; set; } = [];
 
     public GetWebhookOwnerStatsResponse() { }
   }

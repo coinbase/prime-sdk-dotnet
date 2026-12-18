@@ -25,7 +25,7 @@ namespace CoinbaseSdk.Prime.Financing
   {
     public string? CurrentRate { get; set; }
 
-    public BetaRewardsRateTier[] AvailableRates { get; set; } = [];
+    public RewardsRateTier[] AvailableRates { get; set; } = [];
 
     public GetEntityRewardsRateResponse() { }
   }

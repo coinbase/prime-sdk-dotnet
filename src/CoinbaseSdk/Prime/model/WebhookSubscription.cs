@@ -32,7 +32,7 @@ namespace CoinbaseSdk.Prime.Model
   /// included; hmac_secret is returned exactly once in CreateWebhookSubscriptionResponse.
   /// </summary>
 
-  public class BetaWebhookSubscription
+  public class WebhookSubscription
   {
     public string? SubscriptionId { get; set; }
     public List<string>? EventTypes { get; set; }
@@ -50,11 +50,11 @@ namespace CoinbaseSdk.Prime.Model
     /// - WEBHOOK_AUTH_TYPE_MTLS: Signatures plus a Coinbase client certificate (mutual TLS).
     /// - WEBHOOK_AUTH_TYPE_OAUTH_MTLS: Signatures plus both an OAuth 2.0 bearer token and a client certificate.
     /// </summary>
-    public BetaWebhookAuthType? AuthType { get; set; }
+    public WebhookAuthType? AuthType { get; set; }
     /// <summary>
     /// WebhookOAuthConfig describes a subscription's OAuth configuration without its client secret.
     /// </summary>
-    public BetaWebhookOAuthConfig? OauthConfig { get; set; }
+    public WebhookOAuthConfig? OauthConfig { get; set; }
     public Dictionary<string, string>? CustomHeaders { get; set; }
     public bool? IsEnabled { get; set; }
     public string? Description { get; set; }
@@ -65,12 +65,12 @@ namespace CoinbaseSdk.Prime.Model
     /// <summary>
     /// WebhookHealthStatus describes the current delivery health of a subscription.
     /// </summary>
-    public BetaWebhookHealthStatus? HealthStatus { get; set; }
+    public WebhookHealthStatus? HealthStatus { get; set; }
     [JsonPropertyName("version")]
     public string? VarVersion { get; set; }
-    public BetaWebhookSubscription() { }
+    public WebhookSubscription() { }
 
-    public BetaWebhookSubscription(Builder builder)
+    public WebhookSubscription(Builder builder)
     {
       this.SubscriptionId = builder.subscriptionId;
       this.EventTypes = builder.eventTypes;
@@ -94,8 +94,8 @@ namespace CoinbaseSdk.Prime.Model
       internal string? subscriptionId;
       internal List<string>? eventTypes;
       internal string? targetUrl;
-      internal BetaWebhookAuthType? authType;
-      internal BetaWebhookOAuthConfig? oauthConfig;
+      internal WebhookAuthType? authType;
+      internal WebhookOAuthConfig? oauthConfig;
       internal Dictionary<string, string>? customHeaders;
       internal bool? isEnabled;
       internal string? description;
@@ -103,7 +103,7 @@ namespace CoinbaseSdk.Prime.Model
       internal string? updatedBy;
       internal DateTime? createdAt;
       internal DateTime? updatedAt;
-      internal BetaWebhookHealthStatus? healthStatus;
+      internal WebhookHealthStatus? healthStatus;
       internal string? varVersion;
 #pragma warning restore SA1307, SA1401
       public Builder WithSubscriptionId(string? subscriptionId)
@@ -121,12 +121,12 @@ namespace CoinbaseSdk.Prime.Model
         this.targetUrl = targetUrl;
         return this;
       }
-      public Builder WithAuthType(BetaWebhookAuthType? authType)
+      public Builder WithAuthType(WebhookAuthType? authType)
       {
         this.authType = authType;
         return this;
       }
-      public Builder WithOauthConfig(BetaWebhookOAuthConfig? oauthConfig)
+      public Builder WithOauthConfig(WebhookOAuthConfig? oauthConfig)
       {
         this.oauthConfig = oauthConfig;
         return this;
@@ -166,7 +166,7 @@ namespace CoinbaseSdk.Prime.Model
         this.updatedAt = updatedAt;
         return this;
       }
-      public Builder WithHealthStatus(BetaWebhookHealthStatus? healthStatus)
+      public Builder WithHealthStatus(WebhookHealthStatus? healthStatus)
       {
         this.healthStatus = healthStatus;
         return this;
@@ -176,9 +176,9 @@ namespace CoinbaseSdk.Prime.Model
         this.varVersion = varVersion;
         return this;
       }
-      public BetaWebhookSubscription Build()
+      public WebhookSubscription Build()
       {
-        return new BetaWebhookSubscription(this);
+        return new WebhookSubscription(this);
       }
     }
   }

@@ -36,9 +36,9 @@ namespace CoinbaseSdk.Prime.Webhooks
 
     public string? TargetUrl { get; set; }
 
-    public BetaWebhookAuthType? AuthType { get; set; }
+    public WebhookAuthType? AuthType { get; set; }
 
-    public BetaWebhookOAuthConfigInput OauthConfig { get; set; }
+    public WebhookOAuthConfigInput OauthConfig { get; set; }
 
     public object? CustomHeaders { get; set; }
 
@@ -56,8 +56,8 @@ namespace CoinbaseSdk.Prime.Webhooks
       private string? _subscriptionId;
       private string[] _eventTypes;
       private string? _targetUrl;
-      private BetaWebhookAuthType? _authType;
-      private BetaWebhookOAuthConfigInput _oauthConfig;
+      private WebhookAuthType? _authType;
+      private WebhookOAuthConfigInput _oauthConfig;
       private object? _customHeaders;
       private string? _description;
       private bool? _isEnabled;
@@ -88,13 +88,13 @@ namespace CoinbaseSdk.Prime.Webhooks
         return this;
       }
 
-      public UpdateWebhookSubscriptionRequestBuilder WithAuthType(BetaWebhookAuthType? authType)
+      public UpdateWebhookSubscriptionRequestBuilder WithAuthType(WebhookAuthType? authType)
       {
         _authType = authType;
         return this;
       }
 
-      public UpdateWebhookSubscriptionRequestBuilder WithOauthConfig(BetaWebhookOAuthConfigInput oauthConfig)
+      public UpdateWebhookSubscriptionRequestBuilder WithOauthConfig(WebhookOAuthConfigInput oauthConfig)
       {
         _oauthConfig = oauthConfig;
         return this;

@@ -29,19 +29,19 @@ namespace CoinbaseSdk.Prime.Model
   /// WebhookSubscriptionSummary summarizes a subscription's health and delivery statistics.
   /// </summary>
 
-  public class BetaWebhookSubscriptionSummary
+  public class WebhookSubscriptionSummary
   {
     public string? SubscriptionId { get; set; }
     public string? Description { get; set; }
     /// <summary>
     /// WebhookHealthStatus describes the current delivery health of a subscription.
     /// </summary>
-    public BetaWebhookHealthStatus? HealthStatus { get; set; }
+    public WebhookHealthStatus? HealthStatus { get; set; }
     public string? EventsInPeriod { get; set; }
     public double? SuccessRate { get; set; }
-    public BetaWebhookSubscriptionSummary() { }
+    public WebhookSubscriptionSummary() { }
 
-    public BetaWebhookSubscriptionSummary(Builder builder)
+    public WebhookSubscriptionSummary(Builder builder)
     {
       this.SubscriptionId = builder.subscriptionId;
       this.Description = builder.description;
@@ -55,7 +55,7 @@ namespace CoinbaseSdk.Prime.Model
 #pragma warning disable SA1307, SA1401
       internal string? subscriptionId;
       internal string? description;
-      internal BetaWebhookHealthStatus? healthStatus;
+      internal WebhookHealthStatus? healthStatus;
       internal string? eventsInPeriod;
       internal double? successRate;
 #pragma warning restore SA1307, SA1401
@@ -69,7 +69,7 @@ namespace CoinbaseSdk.Prime.Model
         this.description = description;
         return this;
       }
-      public Builder WithHealthStatus(BetaWebhookHealthStatus? healthStatus)
+      public Builder WithHealthStatus(WebhookHealthStatus? healthStatus)
       {
         this.healthStatus = healthStatus;
         return this;
@@ -84,9 +84,9 @@ namespace CoinbaseSdk.Prime.Model
         this.successRate = successRate;
         return this;
       }
-      public BetaWebhookSubscriptionSummary Build()
+      public WebhookSubscriptionSummary Build()
       {
-        return new BetaWebhookSubscriptionSummary(this);
+        return new WebhookSubscriptionSummary(this);
       }
     }
   }

@@ -39,8 +39,8 @@ namespace CoinbaseSdk.Prime.Model.Enums
   /// - WEBHOOK_AUTH_TYPE_MTLS: Signatures plus a Coinbase client certificate (mutual TLS).
   /// - WEBHOOK_AUTH_TYPE_OAUTH_MTLS: Signatures plus both an OAuth 2.0 bearer token and a client certificate.
   /// </summary>
-  [JsonConverter(typeof(JsonStringEnumConverter<BetaWebhookAuthType>))]
-  public enum BetaWebhookAuthType
+  [JsonConverter(typeof(JsonStringEnumConverter<WebhookAuthType>))]
+  public enum WebhookAuthType
   {
     /// <summary>
     /// Signatures only. Used when a subscription is created without auth_type.

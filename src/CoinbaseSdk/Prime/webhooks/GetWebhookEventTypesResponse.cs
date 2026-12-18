@@ -23,7 +23,7 @@ namespace CoinbaseSdk.Prime.Webhooks
   /// </summary>
   public class GetWebhookEventTypesResponse
   {
-    public BetaWebhookEventType[] EventTypes { get; set; } = [];
+    public WebhookEventType[] EventTypes { get; set; } = [];
 
     public GetWebhookEventTypesResponse() { }
   }

@@ -23,7 +23,7 @@ namespace CoinbaseSdk.Prime.Webhooks
   /// </summary>
   public class ListWebhookSubscriptionsResponse
   {
-    public BetaWebhookSubscription[] Subscriptions { get; set; } = [];
+    public WebhookSubscription[] Subscriptions { get; set; } = [];
 
     public string? NextCursor { get; set; }
 

@@ -29,7 +29,7 @@ namespace CoinbaseSdk.Prime.Model
   /// WebhookDeliveryLogEntry summarizes a webhook event delivery and its latest attempt.
   /// </summary>
 
-  public class BetaWebhookDeliveryLogEntry
+  public class WebhookDeliveryLogEntry
   {
     public string? DeliveryId { get; set; }
     public string? EventId { get; set; }
@@ -37,7 +37,7 @@ namespace CoinbaseSdk.Prime.Model
     /// <summary>
     /// WebhookDeliveryStatus describes the delivery state of a webhook event.
     /// </summary>
-    public BetaWebhookDeliveryStatus? DeliveryStatus { get; set; }
+    public WebhookDeliveryStatus? DeliveryStatus { get; set; }
     public int? StatusCode { get; set; }
     public int? LatencyMs { get; set; }
     public int? AttemptNumber { get; set; }
@@ -45,15 +45,15 @@ namespace CoinbaseSdk.Prime.Model
     /// <summary>
     /// WebhookErrorType classifies the outcome of a webhook delivery attempt.
     /// </summary>
-    public BetaWebhookErrorType? ErrorType { get; set; }
+    public WebhookErrorType? ErrorType { get; set; }
     public string? ErrorMessage { get; set; }
     public bool? IsTest { get; set; }
     public bool? IsReplay { get; set; }
     public DateTime? OccurredAt { get; set; }
     public DateTime? AttemptedAt { get; set; }
-    public BetaWebhookDeliveryLogEntry() { }
+    public WebhookDeliveryLogEntry() { }
 
-    public BetaWebhookDeliveryLogEntry(Builder builder)
+    public WebhookDeliveryLogEntry(Builder builder)
     {
       this.DeliveryId = builder.deliveryId;
       this.EventId = builder.eventId;
@@ -77,12 +77,12 @@ namespace CoinbaseSdk.Prime.Model
       internal string? deliveryId;
       internal string? eventId;
       internal string? eventType;
-      internal BetaWebhookDeliveryStatus? deliveryStatus;
+      internal WebhookDeliveryStatus? deliveryStatus;
       internal int? statusCode;
       internal int? latencyMs;
       internal int? attemptNumber;
       internal int? maxRetries;
-      internal BetaWebhookErrorType? errorType;
+      internal WebhookErrorType? errorType;
       internal string? errorMessage;
       internal bool? isTest;
       internal bool? isReplay;
@@ -104,7 +104,7 @@ namespace CoinbaseSdk.Prime.Model
         this.eventType = eventType;
         return this;
       }
-      public Builder WithDeliveryStatus(BetaWebhookDeliveryStatus? deliveryStatus)
+      public Builder WithDeliveryStatus(WebhookDeliveryStatus? deliveryStatus)
       {
         this.deliveryStatus = deliveryStatus;
         return this;
@@ -129,7 +129,7 @@ namespace CoinbaseSdk.Prime.Model
         this.maxRetries = maxRetries;
         return this;
       }
-      public Builder WithErrorType(BetaWebhookErrorType? errorType)
+      public Builder WithErrorType(WebhookErrorType? errorType)
       {
         this.errorType = errorType;
         return this;
@@ -159,9 +159,9 @@ namespace CoinbaseSdk.Prime.Model
         this.attemptedAt = attemptedAt;
         return this;
       }
-      public BetaWebhookDeliveryLogEntry Build()
+      public WebhookDeliveryLogEntry Build()
       {
-        return new BetaWebhookDeliveryLogEntry(this);
+        return new WebhookDeliveryLogEntry(this);
       }
     }
   }
