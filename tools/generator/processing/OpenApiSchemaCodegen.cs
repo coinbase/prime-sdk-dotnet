@@ -166,7 +166,7 @@ public static class OpenApiSchemaCodegen
     {
       "string" => "string?",
       "integer" => FormatInteger(mm),
-      "number" => "string?",
+      "number" => "double?",
       "boolean" => "bool?",
       "object" => "object?",
       _ => "string?"
