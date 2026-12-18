@@ -23,6 +23,8 @@ using CoinbaseSdk.Prime.OnchainAddressBook;
 using CoinbaseSdk.Prime.Client;
 using CoinbaseSdk.Prime.Common;
 using System.CommandLine;
+using System.Text.Json;
+using CoinbaseSdk.Prime.Model;
 
 // Load environment variables
 DotNetEnv.Env.TraversePath().Load();
@@ -69,9 +71,12 @@ rootCommand.SetHandler((context) =>
         var client = CoinbasePrimeClient.FromEnv();
         var onchainAddressBookService = new OnchainAddressBookService(client);
 
+        var parsedGroup = JsonSerializer.Deserialize<AddressGroup>(addressGroup)
+            ?? throw new ArgumentException("Invalid --addressGroup JSON.");
+
         var request = new UpdateOnchainAddressBookEntryRequest.UpdateOnchainAddressBookEntryRequestBuilder()
             .WithPortfolioId(portfolioId)
-            .WithAddressGroup(addressGroup)
+            .WithAddressGroup(parsedGroup)
             .Build();
 
         PrettyPrinter.PrintResponse("UpdateOnchainAddressBookEntryRequest", request);

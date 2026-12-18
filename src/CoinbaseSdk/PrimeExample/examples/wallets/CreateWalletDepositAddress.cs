@@ -82,7 +82,10 @@ rootCommand.SetHandler((portfolioId, walletId, networkId) =>
         var walletsService = new WalletsService(client);
 
         // Build request
-        var request = new CreateWalletDepositAddressRequest(portfolioId, walletId, networkId);
+        var request = new CreateWalletDepositAddressRequest(portfolioId, walletId)
+        {
+            NetworkId = networkId,
+        };
 
         PrettyPrinter.PrintResponse("CreateWalletDepositAddressRequest", request);
 

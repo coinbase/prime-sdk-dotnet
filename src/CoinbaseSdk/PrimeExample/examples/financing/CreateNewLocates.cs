@@ -84,6 +84,7 @@ rootCommand.SetHandler((portfolioId, symbol, amount, locateDate) =>
         var financingService = new FinancingService(client);
 
         var builder = new CreateNewLocatesRequest.CreateNewLocatesRequestBuilder()
+            .WithPortfolioId(portfolioId)
             .WithSymbol(symbol)
             .WithAmount(amount);
 
@@ -92,7 +93,7 @@ rootCommand.SetHandler((portfolioId, symbol, amount, locateDate) =>
             builder.WithLocateDate(locateDate);
         }
 
-        var request = builder.Build(portfolioId);
+        var request = builder.Build();
 
         PrettyPrinter.PrintResponse("CreateNewLocatesRequest", request);
 

@@ -35,15 +35,15 @@ var designatedFundingPortfolioIdOption = new Option<string?>(
     name: "--designatedFundingPortfolioId",
     description: "Designated Funding Portfolio Id");
 
-var automaticConversionEnabledOption = new Option<string?>(
+var automaticConversionEnabledOption = new Option<bool?>(
     name: "--automaticConversionEnabled",
     description: "Automatic Conversion Enabled");
 
-var automaticLoanEnabledOption = new Option<string?>(
+var automaticLoanEnabledOption = new Option<bool?>(
     name: "--automaticLoanEnabled",
     description: "Automatic Loan Enabled");
 
-var automaticExcessReturnEnabledOption = new Option<string?>(
+var automaticExcessReturnEnabledOption = new Option<bool?>(
     name: "--automaticExcessReturnEnabled",
     description: "Automatic Excess Return Enabled");
 
@@ -86,21 +86,21 @@ rootCommand.SetHandler((context) =>
         return;
     }
 
-    if (string.IsNullOrEmpty(automaticConversionEnabled))
+    if (!automaticConversionEnabled.HasValue)
     {
         Console.Error.WriteLine("Error: --automaticConversionEnabled is required.");
         Environment.ExitCode = 1;
         return;
     }
 
-    if (string.IsNullOrEmpty(automaticLoanEnabled))
+    if (!automaticLoanEnabled.HasValue)
     {
         Console.Error.WriteLine("Error: --automaticLoanEnabled is required.");
         Environment.ExitCode = 1;
         return;
     }
 
-    if (string.IsNullOrEmpty(automaticExcessReturnEnabled))
+    if (!automaticExcessReturnEnabled.HasValue)
     {
         Console.Error.WriteLine("Error: --automaticExcessReturnEnabled is required.");
         Environment.ExitCode = 1;

@@ -142,7 +142,6 @@ rootCommand.SetHandler((context) =>
             .Build();
 
         var requestBuilder = new CreateNetAllocationRequest.CreateNetAllocationRequestBuilder()
-            .WithAllocationId(Guid.NewGuid().ToString())
             .WithSourcePortfolioId(sourcePortfolioId)
             .WithProductId(productId)
             .WithOrderIds(orderIds)

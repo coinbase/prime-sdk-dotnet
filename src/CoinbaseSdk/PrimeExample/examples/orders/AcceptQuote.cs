@@ -109,7 +109,12 @@ rootCommand.SetHandler((context) =>
         var client = CoinbasePrimeClient.FromEnv();
         var ordersService = new OrdersService(client);
 
-        var request = new AcceptQuoteRequest(portfolioId, productId, quoteId, clientOrderId);
+        var request = new AcceptQuoteRequest(portfolioId)
+        {
+            ProductId = productId,
+            QuoteId = quoteId,
+            ClientOrderId = clientOrderId,
+        };
 
         if (!string.IsNullOrEmpty(sideStr))
         {
