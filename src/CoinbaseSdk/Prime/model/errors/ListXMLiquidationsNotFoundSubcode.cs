@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ListXMLiquidationsNotFoundSubcode>))]
   public enum ListXMLiquidationsNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// No entity was found matching the provided entity_id.
+    /// </summary>
     ENTITY_NOT_FOUND
   }
 }

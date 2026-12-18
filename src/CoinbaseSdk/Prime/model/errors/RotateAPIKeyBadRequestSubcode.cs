@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<RotateAPIKeyBadRequestSubcode>))]
   public enum RotateAPIKeyBadRequestSubcode
   {
+    /// <summary>
+    /// The duration_seconds field exceeds the maximum allowed rotation timespan of 30 days.
+    /// </summary>
     API_KEY_INVALID_DURATION,
+    /// <summary>
+    /// A rotation has already been initiated for this API key. Only one rotation may be pending at a time.
+    /// </summary>
     API_KEY_ALREADY_ROTATED
   }
 }

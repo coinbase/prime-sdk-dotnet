@@ -29,9 +29,21 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioCommissionBadRequestSubcode>))]
   public enum GetPortfolioCommissionBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The product_id is not a recognized trading pair.
+    /// </summary>
     COMMISSION_PRODUCT_ID_INVALID,
+    /// <summary>
+    /// The portfolio_id belongs to a portfolio that is not enabled for trading, so a trading commission rate cannot be calculated for it.
+    /// </summary>
     COMMISSION_TRADING_NOT_ENABLED
   }
 }

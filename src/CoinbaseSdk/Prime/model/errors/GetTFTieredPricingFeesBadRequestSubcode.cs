@@ -29,10 +29,25 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetTFTieredPricingFeesBadRequestSubcode>))]
   public enum GetTFTieredPricingFeesBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The effective_at value is not a valid RFC 3339 timestamp.
+    /// </summary>
     TIERED_PRICING_EFFECTIVE_AT_INVALID,
+    /// <summary>
+    /// One or more parameters in the tiered pricing request are invalid, such as entity_id or effective_at.
+    /// </summary>
     TIERED_PRICING_REQUEST_INVALID,
+    /// <summary>
+    /// The tiered pricing request failed a precondition, such as the entity not being enabled for tiered pricing.
+    /// </summary>
     TIERED_PRICING_FAILED_PRECONDITION
   }
 }

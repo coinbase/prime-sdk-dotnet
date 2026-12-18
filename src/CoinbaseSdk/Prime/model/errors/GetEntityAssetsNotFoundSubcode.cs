@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetEntityAssetsNotFoundSubcode>))]
   public enum GetEntityAssetsNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// The requested asset could not be found, for example because the currency symbol or asset identifier does not correspond to a supported asset.
+    /// </summary>
     ASSET_NOT_FOUND
   }
 }

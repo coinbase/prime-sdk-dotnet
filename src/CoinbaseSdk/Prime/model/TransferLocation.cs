@@ -34,7 +34,7 @@ namespace CoinbaseSdk.Prime.Model
     /// - WALLET: The ID of a wallet.
     /// - ADDRESS: A cryptocurrency address.
     /// - OTHER: Another type of transfer location: Blockchain Network, Coinbase.
-    /// - MULTIPLE_ADDRESSES: Multiple cryptocurrency addresses.
+    /// - MULTIPLE_ADDRESSES: More than one cryptocurrency address. value and address are empty; the addresses are not listed. A single address uses ADDRESS.
     /// - COUNTERPARTY_ID: Counterparty ID.
     /// </summary>
     public TransferLocationType? Type { get; set; }

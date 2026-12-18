@@ -29,9 +29,21 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioUsersBadRequestSubcode>))]
   public enum GetPortfolioUsersBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The pagination cursor does not match any user in the result set.
+    /// </summary>
     PORTFOLIO_USERS_CURSOR_INVALID,
+    /// <summary>
+    /// The limit parameter for portfolio users is out of the valid range.
+    /// </summary>
     PORTFOLIO_USERS_LIMIT_INVALID
   }
 }

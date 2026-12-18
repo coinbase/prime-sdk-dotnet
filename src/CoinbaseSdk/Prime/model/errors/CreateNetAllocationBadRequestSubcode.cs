@@ -29,18 +29,57 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreateNetAllocationBadRequestSubcode>))]
   public enum CreateNetAllocationBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio's type does not support this operation.
+    /// </summary>
     PORTFOLIO_TYPE_UNSUPPORTED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The allocation_id field is required but was not provided.
+    /// </summary>
     ALLOCATION_ID_REQUIRED,
+    /// <summary>
+    /// The netting_id field is required but was not provided.
+    /// </summary>
     ALLOCATION_NETTING_ID_REQUIRED,
+    /// <summary>
+    /// One or more allocation request fields, such as product_id, order_ids, allocation_legs, or size_type, are missing or invalid.
+    /// </summary>
     ALLOCATION_REQUEST_INVALID,
+    /// <summary>
+    /// The allocation could not be processed because buying power or account information for the source or destination portfolio could not be retrieved.
+    /// </summary>
     ALLOCATION_PRECONDITION_FAILED,
+    /// <summary>
+    /// The source_portfolio_id field is required to identify the portfolio the allocation is coming from.
+    /// </summary>
     ALLOCATION_SOURCE_PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// One or more entries in allocation_legs is missing a destination_portfolio_id.
+    /// </summary>
     ALLOCATION_DESTINATION_PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The orders referenced in order_ids include both buy and sell sides. All orders in a single allocation request must share the same side.
+    /// </summary>
     ALLOCATION_ORDERS_MIXED_SIDES,
+    /// <summary>
+    /// The orders referenced in order_ids span more than one product. All orders in a single allocation request must be for the same product_id.
+    /// </summary>
     ALLOCATION_ORDERS_MIXED_PRODUCTS,
+    /// <summary>
+    /// At least one order in order_ids has not reached a terminal state, so it cannot be allocated until it finishes processing.
+    /// </summary>
     ALLOCATION_ORDER_NOT_TERMINAL,
+    /// <summary>
+    /// At least one order in order_ids exceeds the maximum age allowed for allocation and can no longer be allocated.
+    /// </summary>
     ALLOCATION_ORDER_TOO_OLD,
+    /// <summary>
+    /// At least one order in order_ids has already been allocated and cannot be allocated again.
+    /// </summary>
     ALLOCATION_ORDER_ALREADY_ALLOCATED
   }
 }

@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetUnstakingStatusNotFoundSubcode>))]
   public enum GetUnstakingStatusNotFoundSubcode
   {
+    /// <summary>
+    /// No wallet was found matching the provided wallet_id, or it does not belong to the specified portfolio.
+    /// </summary>
     WALLET_NOT_FOUND
   }
 }

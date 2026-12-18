@@ -44,6 +44,8 @@ namespace CoinbaseSdk.Prime.Model.Enums
   /// i.e. dividends from BUIDL fund holdings.
   /// - CUSTOM_STABLECOIN_REWARD: A custom stablecoin reward.
   /// i.e. USDC reward payouts.
+  /// - TRADING_FEE_REBATE_REWARD: A trading fee rebate reward.
+  /// i.e. USDC trading-fee rebates paid by Coinbase.
   /// </summary>
   [JsonConverter(typeof(JsonStringEnumConverter<RewardSubtype>))]
   public enum RewardSubtype
@@ -79,6 +81,10 @@ namespace CoinbaseSdk.Prime.Model.Enums
     /// <summary>
     /// A custom stablecoin reward.
     /// </summary>
-    CUSTOM_STABLECOIN_REWARD
+    CUSTOM_STABLECOIN_REWARD,
+    /// <summary>
+    /// A trading fee rebate reward.
+    /// </summary>
+    TRADING_FEE_REBATE_REWARD
   }
 }

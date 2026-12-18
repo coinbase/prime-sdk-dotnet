@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<InternalServerSubcode>))]
   public enum InternalServerSubcode
   {
+    /// <summary>
+    /// An unexpected error occurred while authorizing the request. If this persists, contact support.
+    /// </summary>
     AUTH_AUTHORIZATION_FAILED
   }
 }

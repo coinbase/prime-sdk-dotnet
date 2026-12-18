@@ -38,6 +38,7 @@ namespace CoinbaseSdk.Prime.Model
     public AdvancedTransferType? Type { get; set; }
     /// <summary>
     /// AdvancedTransferState represents the lifecycle state of an advanced transfer.
+    /// - ADVANCED_TRANSFER_STATE_MATCHED: The counterparties have matched. Settlement has not started. Happy path is CREATED, MATCHED, PROCESSING, DONE.
     /// </summary>
     public AdvancedTransferState? State { get; set; }
     public List<FundMovement>? FundMovements { get; set; }
@@ -45,6 +46,10 @@ namespace CoinbaseSdk.Prime.Model
     /// BlindMatchMetadata contains metadata specific to blind match advanced transfers.
     /// </summary>
     public BlindMatchMetadata? BlindMatchMetadata { get; set; }
+    /// <summary>
+    /// Coinbase fees charged to this portfolio&#39;s wallets on this Advanced Transfer. Empty on create and when no fee applies.
+    /// </summary>
+    public List<CoinbaseFee>? CoinbaseFees { get; set; }
     public AdvancedTransfer() { }
 
     public AdvancedTransfer(Builder builder)
@@ -54,6 +59,7 @@ namespace CoinbaseSdk.Prime.Model
       this.State = builder.state;
       this.FundMovements = builder.fundMovements;
       this.BlindMatchMetadata = builder.blindMatchMetadata;
+      this.CoinbaseFees = builder.coinbaseFees;
     }
 
     public class Builder
@@ -64,6 +70,7 @@ namespace CoinbaseSdk.Prime.Model
       internal AdvancedTransferState? state;
       internal List<FundMovement>? fundMovements;
       internal BlindMatchMetadata? blindMatchMetadata;
+      internal List<CoinbaseFee>? coinbaseFees;
 #pragma warning restore SA1307, SA1401
       public Builder WithId(string? id)
       {
@@ -88,6 +95,11 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithBlindMatchMetadata(BlindMatchMetadata? blindMatchMetadata)
       {
         this.blindMatchMetadata = blindMatchMetadata;
+        return this;
+      }
+      public Builder WithCoinbaseFees(List<CoinbaseFee>? coinbaseFees)
+      {
+        this.coinbaseFees = coinbaseFees;
         return this;
       }
       public AdvancedTransfer Build()

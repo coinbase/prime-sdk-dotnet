@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<InternalServerErrorCode>))]
   public enum InternalServerErrorCode
   {
+    /// <summary>
+    /// An unexpected internal error occurred while processing the request. If this persists, contact support.
+    /// </summary>
     INTERNAL_ERROR
   }
 }

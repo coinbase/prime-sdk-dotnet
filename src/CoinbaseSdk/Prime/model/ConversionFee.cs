@@ -40,7 +40,7 @@ namespace CoinbaseSdk.Prime.Model
     /// </summary>
     public string? ToCurrency { get; set; }
     /// <summary>
-    /// Month-to-date net conversion volume denominated in from_currency, aggregated at the owning organization level. Positive &#x3D; net from-&gt;to, negative &#x3D; net to-&gt;from.
+    /// Month-to-date net conversion volume denominated in from_currency, aggregated at the owning organization level. Positive &#x3D; net from-&gt;to, negative &#x3D; net to-&gt;from. For the USDC-USD row, this is the pooled net USDC burn: conversions from USDC exposure into USD or another USD stablecoin, minus conversions in the other direction. Prime&#39;s conversion fee is charged on this amount.
     /// </summary>
     public string? NetConversionVolumeMtd { get; set; }
     /// <summary>

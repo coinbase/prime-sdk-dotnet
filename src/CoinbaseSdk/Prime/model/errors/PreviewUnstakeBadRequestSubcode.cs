@@ -29,12 +29,33 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<PreviewUnstakeBadRequestSubcode>))]
   public enum PreviewUnstakeBadRequestSubcode
   {
+    /// <summary>
+    /// The requested currency or wallet's asset is not supported for this staking operation.
+    /// </summary>
     STAKING_CURRENCY_UNSUPPORTED,
+    /// <summary>
+    /// The amount field is required but was not provided.
+    /// </summary>
     STAKING_AMOUNT_REQUIRED,
+    /// <summary>
+    /// The amount field is not a valid positive decimal number, or does not match the sum of the provided validator allocation amounts.
+    /// </summary>
     STAKING_AMOUNT_INVALID,
+    /// <summary>
+    /// The wallet has no stakeable, unbondable, or claimable balance available for this operation.
+    /// </summary>
     STAKING_INSUFFICIENT_BALANCE,
+    /// <summary>
+    /// The wallet_id does not exist, is not a valid identifier, or does not belong to the given portfolio_id.
+    /// </summary>
     STAKING_WALLET_OR_PORTFOLIO_INVALID,
+    /// <summary>
+    /// The requested unstake amount is greater than the wallet's, validator's, or portfolio's available unbondable balance.
+    /// </summary>
     STAKING_AMOUNT_EXCEEDS_UNBONDABLE_BALANCE,
+    /// <summary>
+    /// The wallet does not have a cold address on record, which is required to complete this staking operation.
+    /// </summary>
     STAKING_WALLET_COLD_ADDRESS_NOT_FOUND
   }
 }

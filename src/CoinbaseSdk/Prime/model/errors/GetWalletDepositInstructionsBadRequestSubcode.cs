@@ -29,16 +29,49 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetWalletDepositInstructionsBadRequestSubcode>))]
   public enum GetWalletDepositInstructionsBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The asset lookup request contains an invalid argument, such as an unsupported currency symbol or malformed asset identifier.
+    /// </summary>
     ASSET_REQUEST_INVALID,
+    /// <summary>
+    /// The wallet_id field is required but was not included in the request.
+    /// </summary>
     WALLET_ID_REQUIRED,
+    /// <summary>
+    /// The wallet_id field is not a valid UUID.
+    /// </summary>
     WALLET_ID_INVALID,
+    /// <summary>
+    /// The deposit_type field is required but was not provided.
+    /// </summary>
     WALLET_DEPOSIT_TYPE_REQUIRED,
+    /// <summary>
+    /// The metadata field is not a valid JSON object, or a nested value within it is not a JSON object with string values.
+    /// </summary>
     WALLET_METADATA_INVALID,
+    /// <summary>
+    /// A network must be specified for crypto deposits because the wallet does not have a default network configured.
+    /// </summary>
     WALLET_NETWORK_REQUIRED,
+    /// <summary>
+    /// The wallet cannot accept deposits.
+    /// </summary>
     WALLET_NOT_DEPOSITABLE,
+    /// <summary>
+    /// The deposit request is invalid or not supported for this wallet.
+    /// </summary>
     WALLET_DEPOSIT_REQUEST_INVALID,
+    /// <summary>
+    /// The wallet request failed a precondition, such as the wallet not being able to accept the requested action.
+    /// </summary>
     WALLET_FAILED_PRECONDITION
   }
 }

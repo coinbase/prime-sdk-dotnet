@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetTransactionTravelRuleDataNotFoundSubcode>))]
   public enum GetTransactionTravelRuleDataNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// The requested transaction could not be found for this portfolio, or a transaction referenced in transaction_ids does not belong to it.
+    /// </summary>
     TRANSACTION_NOT_FOUND,
+    /// <summary>
+    /// No travel rule data is available for the specified transaction.
+    /// </summary>
     TRANSACTION_TRAVEL_RULE_DATA_NOT_FOUND
   }
 }

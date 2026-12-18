@@ -29,8 +29,12 @@ namespace CoinbaseSdk.Prime.Model.Enums
   /// <summary>
   /// - UNKNOWN_PAYMENT_METHOD_TYPE: nil value.
   /// - METHOD_WIRE: Wire transfer.
-  /// - METHOD_SEN: Silvergate exchange network.
+  /// - METHOD_SEN: DEPRECATED. Silvergate exchange network.
   /// - METHOD_SWIFT: Swift.
+  /// - METHOD_SEPA: Single Euro Payments Area.
+  /// - METHOD_CBIT: Customers Bank Instant Token.
+  /// - METHOD_PIX: Brazilian instant payment system.
+  /// - METHOD_JPM_KINEXYS: JPMorgan Kinexys.
   /// </summary>
   [JsonConverter(typeof(JsonStringEnumConverter<PaymentMethodType>))]
   public enum PaymentMethodType
@@ -40,12 +44,28 @@ namespace CoinbaseSdk.Prime.Model.Enums
     /// </summary>
     METHOD_WIRE,
     /// <summary>
-    /// Silvergate exchange network.
+    /// DEPRECATED. Silvergate exchange network.
     /// </summary>
     METHOD_SEN,
     /// <summary>
     /// Swift.
     /// </summary>
-    METHOD_SWIFT
+    METHOD_SWIFT,
+    /// <summary>
+    /// Single Euro Payments Area.
+    /// </summary>
+    METHOD_SEPA,
+    /// <summary>
+    /// Customers Bank Instant Token.
+    /// </summary>
+    METHOD_CBIT,
+    /// <summary>
+    /// Brazilian instant payment system.
+    /// </summary>
+    METHOD_PIX,
+    /// <summary>
+    /// JPMorgan Kinexys.
+    /// </summary>
+    METHOD_JPM_KINEXYS
   }
 }

@@ -29,14 +29,41 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ListWalletAddressesBadRequestSubcode>))]
   public enum ListWalletAddressesBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The wallet_id field is required but was not included in the request.
+    /// </summary>
     WALLET_ID_REQUIRED,
+    /// <summary>
+    /// The wallet_id field is not a valid UUID.
+    /// </summary>
     WALLET_ID_INVALID,
+    /// <summary>
+    /// The wallet cannot accept deposits.
+    /// </summary>
     WALLET_NOT_DEPOSITABLE,
+    /// <summary>
+    /// The deposit request is invalid or not supported for this wallet.
+    /// </summary>
     WALLET_DEPOSIT_REQUEST_INVALID,
+    /// <summary>
+    /// The wallet request failed a precondition, such as the wallet not being able to accept the requested action.
+    /// </summary>
     WALLET_FAILED_PRECONDITION,
+    /// <summary>
+    /// The network identifier is malformed. It must be in the format {network_id}-{network_type} (e.g. base-mainnet), with no spaces, and each part no longer than 20 characters.
+    /// </summary>
     WALLET_NETWORK_INVALID,
+    /// <summary>
+    /// The network type portion of network_id is not a supported value for this environment.
+    /// </summary>
     WALLET_NETWORK_TYPE_NOT_SUPPORTED
   }
 }

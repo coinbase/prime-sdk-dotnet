@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ListAdvancedTransferTransactionsNotFoundSubcode>))]
   public enum ListAdvancedTransferTransactionsNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// The requested transaction could not be found for this portfolio, or a transaction referenced in transaction_ids does not belong to it.
+    /// </summary>
     TRANSACTION_NOT_FOUND
   }
 }

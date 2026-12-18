@@ -29,12 +29,33 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetAllocationBadRequestSubcode>))]
   public enum GetAllocationBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The allocation_id field is required but was not provided.
+    /// </summary>
     ALLOCATION_ID_REQUIRED,
+    /// <summary>
+    /// The allocation_id field is not a valid UUID.
+    /// </summary>
     ALLOCATION_ID_INVALID,
+    /// <summary>
+    /// The netting_id field is required but was not provided.
+    /// </summary>
     ALLOCATION_NETTING_ID_REQUIRED,
+    /// <summary>
+    /// The netting_id field is not a valid UUID.
+    /// </summary>
     ALLOCATION_NETTING_ID_INVALID,
+    /// <summary>
+    /// One or more allocation request fields, such as product_id, order_ids, allocation_legs, or size_type, are missing or invalid.
+    /// </summary>
     ALLOCATION_REQUEST_INVALID
   }
 }

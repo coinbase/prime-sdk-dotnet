@@ -29,7 +29,7 @@ namespace CoinbaseSdk.Prime.Model
   public class OnchainTransactionDetails
   {
     /// <summary>
-    /// The signed transaction data
+    /// The hex-encoded signed transaction. Only returned for transactions created with skip_broadcast set to true; empty for all other transactions, including broadcast transactions that have been signed.
     /// </summary>
     public string? SignedTransaction { get; set; }
     /// <summary>
@@ -66,6 +66,22 @@ namespace CoinbaseSdk.Prime.Model
     /// - UNSIGNED: Transaction is unsigned.
     /// </summary>
     public SigningStatus? SigningStatus { get; set; }
+    /// <summary>
+    /// The hex-encoded unsigned transaction exactly as submitted when the transaction was created. This value is never updated. Before signing, Prime may set the nonce, network fees, or gas limit on Evm transactions, or refresh the recent blockhash on Solana transactions, so the transaction that is signed and broadcast can differ from this payload. The transfer amount is only changed for Evm transactions initiated as a maximum transfer of the network&#39;s native asset, where Prime lowers it so that the amount plus network fees does not exceed the wallet&#39;s current balance.
+    /// </summary>
+    public string? OriginalUnsignedTransaction { get; set; }
+    /// <summary>
+    /// The 4-byte function selector of the contract function called by the transaction, hex-encoded with a 0x prefix. Only present for EVM-based blockchain transactions that call a contract function.
+    /// </summary>
+    public string? FunctionSelector { get; set; }
+    /// <summary>
+    /// Best-effort name of the contract function called by the transaction, decoded from function_selector. This value is not verified against the contract&#39;s source code. Different function signatures can share the same 4-byte selector, so the decoded name may not match the function actually executed. Use function_selector as the authoritative identifier. Only present for EVM-based blockchain transactions when the selector could be decoded.
+    /// </summary>
+    public string? DecodedFunctionName { get; set; }
+    /// <summary>
+    /// Best-effort decoded arguments passed to the contract function, in call order. Decoded with the same signature as decoded_function_name and subject to the same caveats: they are not verified against the contract&#39;s source code and may be wrong if a different function shares the selector. The raw call data in original_unsigned_transaction is authoritative. Only present for EVM-based blockchain transactions when the selector could be decoded.
+    /// </summary>
+    public List<DecodedFunctionArgument>? DecodedFunctionArguments { get; set; }
     public OnchainTransactionDetails() { }
 
     public OnchainTransactionDetails(Builder builder)
@@ -79,6 +95,10 @@ namespace CoinbaseSdk.Prime.Model
       this.SkipBroadcast = builder.skipBroadcast;
       this.FailureReason = builder.failureReason;
       this.SigningStatus = builder.signingStatus;
+      this.OriginalUnsignedTransaction = builder.originalUnsignedTransaction;
+      this.FunctionSelector = builder.functionSelector;
+      this.DecodedFunctionName = builder.decodedFunctionName;
+      this.DecodedFunctionArguments = builder.decodedFunctionArguments;
     }
 
     public class Builder
@@ -93,6 +113,10 @@ namespace CoinbaseSdk.Prime.Model
       internal bool? skipBroadcast;
       internal string? failureReason;
       internal SigningStatus? signingStatus;
+      internal string? originalUnsignedTransaction;
+      internal string? functionSelector;
+      internal string? decodedFunctionName;
+      internal List<DecodedFunctionArgument>? decodedFunctionArguments;
 #pragma warning restore SA1307, SA1401
       public Builder WithSignedTransaction(string? signedTransaction)
       {
@@ -137,6 +161,26 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithSigningStatus(SigningStatus? signingStatus)
       {
         this.signingStatus = signingStatus;
+        return this;
+      }
+      public Builder WithOriginalUnsignedTransaction(string? originalUnsignedTransaction)
+      {
+        this.originalUnsignedTransaction = originalUnsignedTransaction;
+        return this;
+      }
+      public Builder WithFunctionSelector(string? functionSelector)
+      {
+        this.functionSelector = functionSelector;
+        return this;
+      }
+      public Builder WithDecodedFunctionName(string? decodedFunctionName)
+      {
+        this.decodedFunctionName = decodedFunctionName;
+        return this;
+      }
+      public Builder WithDecodedFunctionArguments(List<DecodedFunctionArgument>? decodedFunctionArguments)
+      {
+        this.decodedFunctionArguments = decodedFunctionArguments;
         return this;
       }
       public OnchainTransactionDetails Build()

@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetCandlesBadRequestSubcode>))]
   public enum GetCandlesBadRequestSubcode
   {
+    /// <summary>
+    /// The request for candle data is invalid because a field, such as start_time or end_time, is missing or malformed.
+    /// </summary>
     CANDLE_REQUEST_INVALID,
+    /// <summary>
+    /// The requested start_time and end_time combination is not a valid candle time range for the given granularity.
+    /// </summary>
     CANDLE_TIME_RANGE_INVALID
   }
 }

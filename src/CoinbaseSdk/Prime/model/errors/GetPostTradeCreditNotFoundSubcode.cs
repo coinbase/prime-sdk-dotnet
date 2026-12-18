@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPostTradeCreditNotFoundSubcode>))]
   public enum GetPostTradeCreditNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// Post-trade credit information is not available for this portfolio because its entity has portfolio margin enabled.
+    /// </summary>
     FINANCING_PTC_DISABLED_FOR_PM_ENTITY
   }
 }

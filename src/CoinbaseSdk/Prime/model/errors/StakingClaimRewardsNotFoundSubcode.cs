@@ -29,10 +29,25 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<StakingClaimRewardsNotFoundSubcode>))]
   public enum StakingClaimRewardsNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// No entity was found matching the provided entity_id.
+    /// </summary>
     ENTITY_NOT_FOUND,
+    /// <summary>
+    /// No portfolio was found matching the provided portfolio_id.
+    /// </summary>
     PORTFOLIO_NOT_FOUND,
+    /// <summary>
+    /// The requested asset could not be found, for example because the currency symbol or asset identifier does not correspond to a supported asset.
+    /// </summary>
     ASSET_NOT_FOUND,
+    /// <summary>
+    /// No wallet was found matching the provided wallet_id, or it does not belong to the specified portfolio.
+    /// </summary>
     WALLET_NOT_FOUND
   }
 }

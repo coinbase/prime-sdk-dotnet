@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioActivityBadRequestSubcode>))]
   public enum GetPortfolioActivityBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The requested activity exists but does not belong to the portfolio_id provided in the request.
+    /// </summary>
     ACTIVITY_PORTFOLIO_ID_MISMATCH
   }
 }

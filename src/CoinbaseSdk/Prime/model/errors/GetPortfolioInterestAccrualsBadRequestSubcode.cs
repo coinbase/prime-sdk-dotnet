@@ -29,13 +29,37 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioInterestAccrualsBadRequestSubcode>))]
   public enum GetPortfolioInterestAccrualsBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The start_date field is required but was not provided.
+    /// </summary>
     FINANCING_START_DATE_REQUIRED,
+    /// <summary>
+    /// The end_date field is required but was not provided.
+    /// </summary>
     FINANCING_END_DATE_REQUIRED,
+    /// <summary>
+    /// The start_date value is not a valid RFC 3339 timestamp.
+    /// </summary>
     FINANCING_START_DATE_INVALID,
+    /// <summary>
+    /// The end_date value is not a valid RFC 3339 timestamp.
+    /// </summary>
     FINANCING_END_DATE_INVALID,
+    /// <summary>
+    /// One or more parameters in the interest accruals request are invalid, such as entity_id, portfolio_id, start_date, or end_date.
+    /// </summary>
     FINANCING_ACCRUALS_INVALID_ARGUMENT,
+    /// <summary>
+    /// The start_date to end_date range provided for interest accruals is not valid for the requested portfolio.
+    /// </summary>
     FINANCING_ACCRUALS_DATE_INVALID
   }
 }

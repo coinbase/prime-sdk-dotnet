@@ -29,9 +29,21 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetEntityRewardsRateBadRequestSubcode>))]
   public enum GetEntityRewardsRateBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The rewards rate request is invalid.
+    /// </summary>
     REWARDS_REQUEST_INVALID,
+    /// <summary>
+    /// The entity is not enrolled in Prime Rewards.
+    /// </summary>
     REWARDS_ENTITY_NOT_ENROLLED
   }
 }

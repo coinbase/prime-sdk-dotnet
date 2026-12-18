@@ -58,7 +58,7 @@ namespace CoinbaseSdk.Prime.Model
     /// </summary>
     public string? VaspName { get; set; }
     /// <summary>
-    /// Personal identifier for travel rule compliance. For individuals: passport number, national ID, driver&#39;s license. For institutions: LEI (Legal Entity Identifier).
+    /// Personal identifier for travel rule compliance. This field is deprecated and will be removed in the future. Use national_id. For individuals: passport number, national ID, driver&#39;s license. For institutions: LEI (Legal Entity Identifier). If both personal_id and national_id are sent, national_id is used.
     /// </summary>
     public string? PersonalId { get; set; }
     /// <summary>
@@ -85,6 +85,17 @@ namespace CoinbaseSdk.Prime.Model
     /// Detailed address information.
     /// </summary>
     public DetailedAddress? VaspAddress { get; set; }
+    /// <summary>
+    /// Whether a travel rule party is a person or a legal entity.
+    /// - TRAVEL_RULE_PARTY_TYPE_UNSPECIFIED: Not provided. The party is treated as a person.
+    /// - TRAVEL_RULE_PARTY_TYPE_NATURAL_PERSON: A person.
+    /// - TRAVEL_RULE_PARTY_TYPE_LEGAL_PERSON: A legal entity, such as a company.
+    /// </summary>
+    public TravelRulePartyType? PartyType { get; set; }
+    /// <summary>
+    /// Structured identifier of a travel rule party, following IVMS101.
+    /// </summary>
+    public TravelRuleNationalId? NationalId { get; set; }
     public TravelRuleParty() { }
 
     public TravelRuleParty(Builder builder)
@@ -100,6 +111,8 @@ namespace CoinbaseSdk.Prime.Model
       this.TelephoneNumber = builder.telephoneNumber;
       this.AccountId = builder.accountId;
       this.VaspAddress = builder.vaspAddress;
+      this.PartyType = builder.partyType;
+      this.NationalId = builder.nationalId;
     }
 
     public class Builder
@@ -116,6 +129,8 @@ namespace CoinbaseSdk.Prime.Model
       internal string? telephoneNumber;
       internal string? accountId;
       internal DetailedAddress? vaspAddress;
+      internal TravelRulePartyType? partyType;
+      internal TravelRuleNationalId? nationalId;
 #pragma warning restore SA1307, SA1401
       public Builder WithName(string? name)
       {
@@ -170,6 +185,16 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithVaspAddress(DetailedAddress? vaspAddress)
       {
         this.vaspAddress = vaspAddress;
+        return this;
+      }
+      public Builder WithPartyType(TravelRulePartyType? partyType)
+      {
+        this.partyType = partyType;
+        return this;
+      }
+      public Builder WithNationalId(TravelRuleNationalId? nationalId)
+      {
+        this.nationalId = nationalId;
         return this;
       }
       public TravelRuleParty Build()

@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPositionsBadRequestSubcode>))]
   public enum GetPositionsBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The position request contains an invalid argument, such as a malformed portfolio_id or other filter.
+    /// </summary>
     ENTITY_POSITION_INVALID_ARGUMENT
   }
 }

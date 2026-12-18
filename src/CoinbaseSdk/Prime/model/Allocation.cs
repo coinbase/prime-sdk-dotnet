@@ -52,6 +52,7 @@ namespace CoinbaseSdk.Prime.Model
     /// - UNKNOWN_ORDER_SIDE: nil value.
     /// - BUY: Buy order.
     /// - SELL: Sell order.
+    /// - MULTIPLE: Response only: a SPREAD order, whose legs carry their own sides (see `spread_details`); not accepted in requests.
     /// </summary>
     public OrderSide? Side { get; set; }
     /// <summary>

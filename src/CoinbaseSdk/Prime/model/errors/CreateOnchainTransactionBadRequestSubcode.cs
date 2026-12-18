@@ -29,21 +29,69 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreateOnchainTransactionBadRequestSubcode>))]
   public enum CreateOnchainTransactionBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The wallet_id field is required but was not included in the request.
+    /// </summary>
     WALLET_ID_REQUIRED,
+    /// <summary>
+    /// The wallet_id field is not a valid UUID.
+    /// </summary>
     WALLET_ID_INVALID,
+    /// <summary>
+    /// The wallet's type does not support this operation.
+    /// </summary>
     WALLET_TYPE_NOT_SUPPORTED,
+    /// <summary>
+    /// The onchain transaction request failed validation because of an invalid parameter, an unsupported wallet type, or a malformed evm_params value.
+    /// </summary>
     ONCHAIN_TRANSACTION_REQUEST_INVALID,
+    /// <summary>
+    /// The raw_unsigned_txn field is required but was not provided.
+    /// </summary>
     ONCHAIN_TRANSACTION_RAW_UNSIGNED_TXN_REQUIRED,
+    /// <summary>
+    /// The raw_unsigned_txn field is not a valid hex-encoded string.
+    /// </summary>
     ONCHAIN_TRANSACTION_RAW_UNSIGNED_TXN_INVALID,
+    /// <summary>
+    /// The evm_params field is required when the destination wallet is on an EVM-based network.
+    /// </summary>
     ONCHAIN_TRANSACTION_EVM_PARAMS_REQUIRED,
+    /// <summary>
+    /// The evm_params field was provided but the destination wallet is on a non-EVM network, such as Solana, where EVM-specific parameters are not supported.
+    /// </summary>
     ONCHAIN_TRANSACTION_EVM_PARAMS_INVALID,
+    /// <summary>
+    /// The replaced_transaction_id field is not a valid transaction identifier.
+    /// </summary>
     ONCHAIN_TRANSACTION_REPLACED_TRANSACTION_ID_INVALID,
+    /// <summary>
+    /// The disable_dynamic_nonce field must be false when replaced_transaction_id is set to replace an existing transaction.
+    /// </summary>
     ONCHAIN_TRANSACTION_DISABLE_DYNAMIC_NONCE_INVALID,
+    /// <summary>
+    /// The chain_id field is required within evm_params for transactions on EVM-based networks.
+    /// </summary>
     ONCHAIN_TRANSACTION_CHAIN_ID_REQUIRED,
+    /// <summary>
+    /// The chain_id field is not a valid integer, or it must be 1 when using the Flashbots RPC endpoint.
+    /// </summary>
     ONCHAIN_TRANSACTION_CHAIN_ID_INVALID,
+    /// <summary>
+    /// The network_name field is required when submitting a transaction through a custom RPC endpoint.
+    /// </summary>
     ONCHAIN_TRANSACTION_NETWORK_NAME_REQUIRED,
+    /// <summary>
+    /// The custom RPC endpoint provided cannot be used, either because the wallet is not on an EVM-based network or because the call to that endpoint failed.
+    /// </summary>
     ONCHAIN_TRANSACTION_RPC_URL_INVALID
   }
 }

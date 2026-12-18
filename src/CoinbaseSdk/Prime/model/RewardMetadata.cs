@@ -46,6 +46,8 @@ namespace CoinbaseSdk.Prime.Model
     /// i.e. dividends from BUIDL fund holdings.
     /// - CUSTOM_STABLECOIN_REWARD: A custom stablecoin reward.
     /// i.e. USDC reward payouts.
+    /// - TRADING_FEE_REBATE_REWARD: A trading fee rebate reward.
+    /// i.e. USDC trading-fee rebates paid by Coinbase.
     /// </summary>
     public RewardSubtype? Subtype { get; set; }
     /// <summary>

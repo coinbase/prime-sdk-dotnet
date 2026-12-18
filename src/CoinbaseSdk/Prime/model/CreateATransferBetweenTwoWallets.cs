@@ -28,7 +28,7 @@ namespace CoinbaseSdk.Prime.Model
   public class CreateATransferBetweenTwoWallets
   {
     /// <summary>
-    /// The amount in whole units to send
+    /// The amount in whole units to transfer. For example, \&quot;1.50\&quot; represents 1.5 of the wallet&#39;s asset.  Examples:  - \&quot;100\&quot;  - \&quot;1.123456\&quot; (precision varies by asset; USDC, for example, supports up to 6 decimal places)  - \&quot;0.50\&quot;
     /// </summary>
     public string Amount { get; set; } = default!;
     /// <summary>

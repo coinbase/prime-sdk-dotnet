@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ListEntityBalancesBadRequestSubcode>))]
   public enum ListEntityBalancesBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The limit parameter for entity balances is out of the valid range.
+    /// </summary>
     ENTITY_BALANCES_LIMIT_INVALID,
+    /// <summary>
+    /// The entity balances request contains an invalid cursor or filter.
+    /// </summary>
     ENTITY_BALANCES_INVALID_ARGUMENT
   }
 }

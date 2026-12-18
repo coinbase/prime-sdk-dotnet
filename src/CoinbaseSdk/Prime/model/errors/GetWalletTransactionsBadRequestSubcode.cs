@@ -29,11 +29,33 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetWalletTransactionsBadRequestSubcode>))]
   public enum GetWalletTransactionsBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The cursor field is not a valid pagination token. Omit it or use the cursor value returned from a previous response.
+    /// </summary>
     TRANSACTION_CURSOR_INVALID,
+    /// <summary>
+    /// The combination of request filters is invalid, such as specifying symbols together with the ONCHAIN_TRANSACTION type.
+    /// </summary>
+    TRANSACTION_FILTER_INVALID,
+    /// <summary>
+    /// One or more request parameters, such as portfolio_id, transaction_ids, cursor, or limit, failed validation.
+    /// </summary>
     TRANSACTION_PARAMS_INVALID,
+    /// <summary>
+    /// The wallet_id field is required but was not included in the request.
+    /// </summary>
     WALLET_ID_REQUIRED,
+    /// <summary>
+    /// The wallet_id field is not a valid UUID.
+    /// </summary>
     WALLET_ID_INVALID
   }
 }

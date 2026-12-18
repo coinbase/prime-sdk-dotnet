@@ -29,10 +29,25 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetEntityPaymentMethodDetailsBadRequestSubcode>))]
   public enum GetEntityPaymentMethodDetailsBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The payment_method_id field is required but was not provided.
+    /// </summary>
     PAYMENT_METHOD_ID_REQUIRED,
+    /// <summary>
+    /// The payment_method_id field is not a valid identifier.
+    /// </summary>
     PAYMENT_METHOD_ID_INVALID,
+    /// <summary>
+    /// The payment method request contains an invalid argument.
+    /// </summary>
     PAYMENT_METHOD_REQUEST_INVALID
   }
 }

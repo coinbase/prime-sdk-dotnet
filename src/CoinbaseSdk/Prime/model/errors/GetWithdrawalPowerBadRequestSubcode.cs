@@ -29,9 +29,21 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetWithdrawalPowerBadRequestSubcode>))]
   public enum GetWithdrawalPowerBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// One or more parameters in the withdrawal power request are invalid, such as portfolio_id or symbol.
+    /// </summary>
     FINANCING_WITHDRAWAL_POWER_INVALID_ARGUMENT,
+    /// <summary>
+    /// The symbol field is required but was not provided.
+    /// </summary>
     FINANCING_WITHDRAWAL_POWER_SYMBOL_REQUIRED
   }
 }

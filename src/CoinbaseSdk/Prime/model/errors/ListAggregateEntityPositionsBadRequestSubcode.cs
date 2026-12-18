@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ListAggregateEntityPositionsBadRequestSubcode>))]
   public enum ListAggregateEntityPositionsBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The limit field must be greater than 0 and no greater than the maximum allowed value.
+    /// </summary>
     ENTITY_POSITION_LIMIT_INVALID,
+    /// <summary>
+    /// The position request contains an invalid argument, such as a malformed portfolio_id or other filter.
+    /// </summary>
     ENTITY_POSITION_INVALID_ARGUMENT
   }
 }

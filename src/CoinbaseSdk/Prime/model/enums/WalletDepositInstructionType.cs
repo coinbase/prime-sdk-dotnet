@@ -33,6 +33,7 @@ namespace CoinbaseSdk.Prime.Model.Enums
   /// - SEN: DEPRECATED. A Silvergate Exchange Network deposit.
   /// - SWIFT: A SWIFT deposit.
   /// - SEPA: A SEPA deposit (Single Euro Payments Area).
+  /// - KINEXYS: A JPM Kinexys deposit.
   /// </summary>
   [JsonConverter(typeof(JsonStringEnumConverter<WalletDepositInstructionType>))]
   public enum WalletDepositInstructionType
@@ -56,6 +57,10 @@ namespace CoinbaseSdk.Prime.Model.Enums
     /// <summary>
     /// A SEPA deposit (Single Euro Payments Area).
     /// </summary>
-    SEPA
+    SEPA,
+    /// <summary>
+    /// A JPM Kinexys deposit.
+    /// </summary>
+    KINEXYS
   }
 }

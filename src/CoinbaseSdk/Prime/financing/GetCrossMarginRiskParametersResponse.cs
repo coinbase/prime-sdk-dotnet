@@ -31,7 +31,7 @@ namespace CoinbaseSdk.Prime.Financing
 
     public TierPairRateEntry[] OffsetCreditMatrixShortShort { get; set; } = [];
 
-    public string? MarginPeriodOfRisk { get; set; }
+    public double? MarginPeriodOfRisk { get; set; }
 
     public GetCrossMarginRiskParametersResponse() { }
   }

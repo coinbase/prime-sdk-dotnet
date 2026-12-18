@@ -29,12 +29,33 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<UpdateFundingSettingsBadRequestSubcode>))]
   public enum UpdateFundingSettingsBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The cross margin or funding settings request contains an invalid argument, such as a portfolio_id, entity_id, or liquidation_id that does not belong to the specified entity.
+    /// </summary>
     CROSS_MARGIN_INVALID_ARGUMENT,
+    /// <summary>
+    /// The cross margin or funding settings request failed a precondition, such as the entity or portfolio not being in a state that supports the requested operation.
+    /// </summary>
     CROSS_MARGIN_FAILED_PRECONDITION,
+    /// <summary>
+    /// The excess_funds_target_amount field is missing, is not a valid decimal number, or is negative.
+    /// </summary>
     FUNDING_SETTINGS_EXCESS_TARGET_AMOUNT_INVALID
   }
 }

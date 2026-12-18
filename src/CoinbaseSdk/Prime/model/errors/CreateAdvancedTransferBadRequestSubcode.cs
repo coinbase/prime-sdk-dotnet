@@ -29,12 +29,37 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CreateAdvancedTransferBadRequestSubcode>))]
   public enum CreateAdvancedTransferBadRequestSubcode
   {
+    /// <summary>
+    /// The advanced transfer request is malformed or fails validation, such as a missing portfolio_id, a missing or unsupported transfer type, or an invalid fund movement.
+    /// </summary>
     ADVANCED_TRANSFER_REQUEST_INVALID,
+    /// <summary>
+    /// The advanced transfer cannot be processed because a precondition was not met, such as no wallet being available in the portfolio for one of the fund movement currencies.
+    /// </summary>
     ADVANCED_TRANSFER_PRECONDITION_FAILED,
+    /// <summary>
+    /// The settlement_date, settlement_time, or trade_date field is not in the expected format.
+    /// </summary>
     ADVANCED_TRANSFER_DATE_INVALID,
+    /// <summary>
+    /// The advanced transfer includes more fund movements than the maximum number of legs allowed per transfer.
+    /// </summary>
     ADVANCED_TRANSFER_TOO_MANY_FUND_MOVEMENTS,
+    /// <summary>
+    /// The fund movements in this advanced transfer do not all settle against the same counterparty; all legs must share a single counterparty.
+    /// </summary>
     ADVANCED_TRANSFER_COUNTERPARTY_INVALID,
+    /// <summary>
+    /// The amount on one or more fund movements is not a valid positive decimal value.
+    /// </summary>
     ADVANCED_TRANSFER_AMOUNT_INVALID,
-    ADVANCED_TRANSFER_COUNTERPARTY_REQUIRED
+    /// <summary>
+    /// One or more fund movements is missing its counterparty identifier.
+    /// </summary>
+    ADVANCED_TRANSFER_COUNTERPARTY_REQUIRED,
+    /// <summary>
+    /// The idempotency_key field is present but is not a valid UUID.
+    /// </summary>
+    ADVANCED_TRANSFER_IDEMPOTENCY_KEY_INVALID
   }
 }

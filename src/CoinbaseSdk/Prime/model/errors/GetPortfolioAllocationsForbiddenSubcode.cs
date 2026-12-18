@@ -29,9 +29,21 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioAllocationsForbiddenSubcode>))]
   public enum GetPortfolioAllocationsForbiddenSubcode
   {
+    /// <summary>
+    /// You do not have permission to access this resource with the current API key.
+    /// </summary>
     AUTH_RESOURCE_ACCESS_DENIED,
+    /// <summary>
+    /// A valid client certificate was not presented with the request.
+    /// </summary>
     MTLS_CERTIFICATE_REQUIRED,
+    /// <summary>
+    /// The presented client certificate has been revoked.
+    /// </summary>
     MTLS_CERTIFICATE_REVOKED,
+    /// <summary>
+    /// The presented client certificate is not a valid identity for this organization or environment.
+    /// </summary>
     MTLS_CERTIFICATE_INVALID
   }
 }

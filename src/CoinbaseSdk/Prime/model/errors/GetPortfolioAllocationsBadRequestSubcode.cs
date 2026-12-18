@@ -29,9 +29,21 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioAllocationsBadRequestSubcode>))]
   public enum GetPortfolioAllocationsBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// One or more allocation request fields, such as product_id, order_ids, allocation_legs, or size_type, are missing or invalid.
+    /// </summary>
     ALLOCATION_REQUEST_INVALID,
+    /// <summary>
+    /// The start_date field is required when listing portfolio allocations.
+    /// </summary>
     ALLOCATION_START_DATE_REQUIRED,
+    /// <summary>
+    /// The limit field exceeds the maximum number of allocations that can be returned in a single request.
+    /// </summary>
     ALLOCATION_LIMIT_EXCEEDED
   }
 }

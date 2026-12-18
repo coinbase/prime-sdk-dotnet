@@ -29,8 +29,17 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<ScheduleFuturesSweepBadRequestSubcode>))]
   public enum ScheduleFuturesSweepBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The request contained an invalid argument for this futures operation, such as an unrecognized entity_id or an invalid amount or currency.
+    /// </summary>
     FCM_INVALID_ARGUMENT,
+    /// <summary>
+    /// The currency field is required when scheduling a futures sweep.
+    /// </summary>
     FCM_SWEEP_CURRENCY_REQUIRED
   }
 }

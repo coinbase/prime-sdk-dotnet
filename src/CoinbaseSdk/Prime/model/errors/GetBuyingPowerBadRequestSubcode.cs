@@ -29,11 +29,29 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetBuyingPowerBadRequestSubcode>))]
   public enum GetBuyingPowerBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The base_currency field is required but was not provided.
+    /// </summary>
     BUYING_POWER_BASE_CURRENCY_REQUIRED,
+    /// <summary>
+    /// The quote_currency field is required but was not provided.
+    /// </summary>
     BUYING_POWER_QUOTE_CURRENCY_REQUIRED,
+    /// <summary>
+    /// The requested currency pair is not valid or not supported for buying power.
+    /// </summary>
     BUYING_POWER_CURRENCY_INVALID,
+    /// <summary>
+    /// The buying power request failed a precondition, such as the portfolio not being in a state that supports the requested currency pair.
+    /// </summary>
     BUYING_POWER_FAILED_PRECONDITION
   }
 }

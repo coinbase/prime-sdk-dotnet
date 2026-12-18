@@ -29,12 +29,33 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetPortfolioTransactionsBadRequestSubcode>))]
   public enum GetPortfolioTransactionsBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The limit field exceeds the maximum number of transactions that can be returned in a single request.
+    /// </summary>
     TRANSACTION_LIMIT_EXCEEDED,
+    /// <summary>
+    /// The cursor field is not a valid pagination token. Omit it or use the cursor value returned from a previous response.
+    /// </summary>
     TRANSACTION_CURSOR_INVALID,
+    /// <summary>
+    /// The travel_rule_status filter contains a value that is not recognized.
+    /// </summary>
     TRANSACTION_TRAVEL_RULE_STATUS_INVALID,
+    /// <summary>
+    /// The combination of request filters is invalid, such as specifying symbols together with the ONCHAIN_TRANSACTION type.
+    /// </summary>
     TRANSACTION_FILTER_INVALID,
+    /// <summary>
+    /// One or more request parameters, such as portfolio_id, transaction_ids, cursor, or limit, failed validation.
+    /// </summary>
     TRANSACTION_PARAMS_INVALID
   }
 }

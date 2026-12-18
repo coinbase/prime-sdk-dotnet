@@ -29,9 +29,21 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<CancelAdvancedTransferBadRequestSubcode>))]
   public enum CancelAdvancedTransferBadRequestSubcode
   {
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The advanced transfer request is malformed or fails validation, such as a missing portfolio_id, a missing or unsupported transfer type, or an invalid fund movement.
+    /// </summary>
     ADVANCED_TRANSFER_REQUEST_INVALID,
+    /// <summary>
+    /// The advanced_transfer_id provided does not correspond to a transfer that can be cancelled.
+    /// </summary>
     ADVANCED_TRANSFER_ID_INVALID,
+    /// <summary>
+    /// The advanced transfer cannot be cancelled because it is no longer in a cancellable state.
+    /// </summary>
     ADVANCED_TRANSFER_CANCEL_PRECONDITION_FAILED
   }
 }

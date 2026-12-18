@@ -29,6 +29,9 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<UnauthorizedErrorCode>))]
   public enum UnauthorizedErrorCode
   {
+    /// <summary>
+    /// The request could not be authenticated. Check that the credentials supplied with the request are valid.
+    /// </summary>
     AUTHENTICATION_FAILED
   }
 }

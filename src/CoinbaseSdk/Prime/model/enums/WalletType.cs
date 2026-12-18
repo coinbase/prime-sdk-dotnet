@@ -55,6 +55,7 @@ namespace CoinbaseSdk.Prime.Model.Enums
     /// <summary>
     /// An Onchain wallet.
     /// </summary>
-    ONCHAIN
+    ONCHAIN,
+    INTERNATIONAL_DERIVATIVES
   }
 }

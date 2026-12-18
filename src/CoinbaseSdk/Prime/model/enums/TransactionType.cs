@@ -65,6 +65,9 @@ namespace CoinbaseSdk.Prime.Model.Enums
   /// - PORTFOLIO_STAKE: Portfolio-level staking operation.
   /// - PORTFOLIO_UNSTAKE: Portfolio-level unstaking operation.
   /// - MERGE_STAKE: On-chain transaction consolidating funds from different addresses belonging to the same wallet.
+  /// - ONCHAIN_DEPOSIT: On-chain deposit detected into a Prime Onchain Wallet.
+  /// - ONCHAIN_REWARD: Automated on-chain reward payout to a blockchain address.
+  /// - ONCHAIN_MESSAGE: Message signing initiated with Prime Onchain Wallet; no funds move on-chain.
   /// </summary>
   [JsonConverter(typeof(JsonStringEnumConverter<TransactionType>))]
   public enum TransactionType
@@ -212,6 +215,18 @@ namespace CoinbaseSdk.Prime.Model.Enums
     /// <summary>
     /// On-chain transaction consolidating funds from different addresses belonging to the same wallet.
     /// </summary>
-    MERGE_STAKE
+    MERGE_STAKE,
+    /// <summary>
+    /// On-chain deposit detected into a Prime Onchain Wallet.
+    /// </summary>
+    ONCHAIN_DEPOSIT,
+    /// <summary>
+    /// Automated on-chain reward payout to a blockchain address.
+    /// </summary>
+    ONCHAIN_REWARD,
+    /// <summary>
+    /// Message signing initiated with Prime Onchain Wallet; no funds move on-chain.
+    /// </summary>
+    ONCHAIN_MESSAGE
   }
 }

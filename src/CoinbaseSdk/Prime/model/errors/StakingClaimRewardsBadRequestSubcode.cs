@@ -29,27 +29,93 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<StakingClaimRewardsBadRequestSubcode>))]
   public enum StakingClaimRewardsBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The portfolio_id field is required but was not provided.
+    /// </summary>
     PORTFOLIO_ID_REQUIRED,
+    /// <summary>
+    /// The portfolio_id is not a valid UUID.
+    /// </summary>
     PORTFOLIO_ID_INVALID,
+    /// <summary>
+    /// The asset lookup request contains an invalid argument, such as an unsupported currency symbol or malformed asset identifier.
+    /// </summary>
     ASSET_REQUEST_INVALID,
+    /// <summary>
+    /// The wallet_id field is required but was not included in the request.
+    /// </summary>
     WALLET_ID_REQUIRED,
+    /// <summary>
+    /// The wallet_id field is not a valid UUID.
+    /// </summary>
     WALLET_ID_INVALID,
+    /// <summary>
+    /// The wallet's type does not support this operation.
+    /// </summary>
     WALLET_TYPE_NOT_SUPPORTED,
+    /// <summary>
+    /// The staking, unstaking, or claim-rewards request contained an invalid parameter, such as an unsupported amount, address, option, or allocation.
+    /// </summary>
     STAKING_REQUEST_INVALID,
+    /// <summary>
+    /// The requested currency or wallet's asset is not supported for this staking operation.
+    /// </summary>
     STAKING_CURRENCY_UNSUPPORTED,
+    /// <summary>
+    /// The requested staking, unstaking, or claim-rewards action is not currently allowed for this wallet.
+    /// </summary>
     STAKING_PRECONDITION_FAILED,
+    /// <summary>
+    /// The amount field is required but was not provided.
+    /// </summary>
     STAKING_AMOUNT_REQUIRED,
+    /// <summary>
+    /// The amount field is not a valid positive decimal number, or does not match the sum of the provided validator allocation amounts.
+    /// </summary>
     STAKING_AMOUNT_INVALID,
+    /// <summary>
+    /// The wallet has no stakeable, unbondable, or claimable balance available for this operation.
+    /// </summary>
     STAKING_INSUFFICIENT_BALANCE,
+    /// <summary>
+    /// The wallet_id does not exist, is not a valid identifier, or does not belong to the given portfolio_id.
+    /// </summary>
     STAKING_WALLET_OR_PORTFOLIO_INVALID,
+    /// <summary>
+    /// The requested unstake amount is greater than the wallet's, validator's, or portfolio's available unbondable balance.
+    /// </summary>
     STAKING_AMOUNT_EXCEEDS_UNBONDABLE_BALANCE,
+    /// <summary>
+    /// The wallet does not have a cold address on record, which is required to complete this staking operation.
+    /// </summary>
     STAKING_WALLET_COLD_ADDRESS_NOT_FOUND,
+    /// <summary>
+    /// No Coinbase-operated validators are currently available for the requested currency.
+    /// </summary>
     STAKING_NO_VALIDATORS_AVAILABLE,
+    /// <summary>
+    /// A custom amount cannot be specified for this currency and action combination.
+    /// </summary>
     STAKING_CUSTOM_AMOUNT_NOT_SUPPORTED,
+    /// <summary>
+    /// A custom validator_address cannot be specified for this currency.
+    /// </summary>
     STAKING_VALIDATOR_ADDRESS_NOT_SUPPORTED,
+    /// <summary>
+    /// The resolved destination address for this staking, unstaking, or claim-rewards action is empty or malformed.
+    /// </summary>
     STAKING_DESTINATION_ADDRESS_INVALID,
+    /// <summary>
+    /// The action_type field is not a supported staking action (initiate, unstake, or claim rewards).
+    /// </summary>
     STAKING_ACTION_TYPE_UNSUPPORTED,
+    /// <summary>
+    /// A full unstake is not currently available for this wallet.
+    /// </summary>
     STAKING_UNSTAKE_NOT_AVAILABLE
   }
 }

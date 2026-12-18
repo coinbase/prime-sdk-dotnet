@@ -24,6 +24,7 @@
 
 namespace CoinbaseSdk.Prime.Model
 {
+  using CoinbaseSdk.Prime.Model.Enums;
   /// <summary>
   /// CrossMarginPrimeXMPosition is a single per-asset XM row (proto-backed fields from XMPositionDetails).
   /// </summary>
@@ -90,6 +91,23 @@ namespace CoinbaseSdk.Prime.Model
     /// Liquidity margin add-on for this asset.
     /// </summary>
     public string? LiquidityAddon { get; set; }
+    /// <summary>
+    /// Asset class of the XM position underlier.
+    /// - PRIME_XM_ASSET_CLASS_UNSPECIFIED: The asset class is unavailable for this position, or is not recognized by this API version.
+    /// - PRIME_XM_ASSET_CLASS_CASH: USD and USDC.
+    /// - PRIME_XM_ASSET_CLASS_FX: Non-USD fiat currencies recognized as FX in the margin model, such as EUR, GBP, and CHF.
+    /// - PRIME_XM_ASSET_CLASS_STABLECOIN: Non-USDC stablecoins recognized as cash equivalents in the margin model, such as EURC and USDT.
+    /// - PRIME_XM_ASSET_CLASS_CRYPTO: Crypto assets (e.g. BTC, ETH).
+    /// </summary>
+    public PrimeXMAssetClass? AssetClass { get; set; }
+    /// <summary>
+    /// Breakdown of a position row's spot equity contribution. All values are zero when no contribution data is available. If the asset class is unknown, the contribution amounts are still returned.
+    /// </summary>
+    public CrossMarginPrimeSpotMarginContribution? SpotMarginContribution { get; set; }
+    /// <summary>
+    /// Spot balance of this asset by position type. Contains SPOT_TRADING and SPOT_VAULT legs, which sum to spot_balance and spot_balance_notional.
+    /// </summary>
+    public List<CrossMarginPositionBreakdown>? SpotPositionBreakdown { get; set; }
     public CrossMarginPrimeXMPosition() { }
 
     public CrossMarginPrimeXMPosition(Builder builder)
@@ -109,6 +127,9 @@ namespace CoinbaseSdk.Prime.Model
       this.ShortAmount = builder.shortAmount;
       this.VolatilityAddon = builder.volatilityAddon;
       this.LiquidityAddon = builder.liquidityAddon;
+      this.AssetClass = builder.assetClass;
+      this.SpotMarginContribution = builder.spotMarginContribution;
+      this.SpotPositionBreakdown = builder.spotPositionBreakdown;
     }
 
     public class Builder
@@ -129,6 +150,9 @@ namespace CoinbaseSdk.Prime.Model
       internal string? shortAmount;
       internal string? volatilityAddon;
       internal string? liquidityAddon;
+      internal PrimeXMAssetClass? assetClass;
+      internal CrossMarginPrimeSpotMarginContribution? spotMarginContribution;
+      internal List<CrossMarginPositionBreakdown>? spotPositionBreakdown;
 #pragma warning restore SA1307, SA1401
       public Builder WithCurrency(string? currency)
       {
@@ -203,6 +227,21 @@ namespace CoinbaseSdk.Prime.Model
       public Builder WithLiquidityAddon(string? liquidityAddon)
       {
         this.liquidityAddon = liquidityAddon;
+        return this;
+      }
+      public Builder WithAssetClass(PrimeXMAssetClass? assetClass)
+      {
+        this.assetClass = assetClass;
+        return this;
+      }
+      public Builder WithSpotMarginContribution(CrossMarginPrimeSpotMarginContribution? spotMarginContribution)
+      {
+        this.spotMarginContribution = spotMarginContribution;
+        return this;
+      }
+      public Builder WithSpotPositionBreakdown(List<CrossMarginPositionBreakdown>? spotPositionBreakdown)
+      {
+        this.spotPositionBreakdown = spotPositionBreakdown;
         return this;
       }
       public CrossMarginPrimeXMPosition Build()

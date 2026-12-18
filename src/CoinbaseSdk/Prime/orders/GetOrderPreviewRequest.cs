@@ -18,6 +18,7 @@ namespace CoinbaseSdk.Prime.Orders
 {
   using System.Text.Json.Serialization;
   using CoinbaseSdk.Core.Error;
+  using CoinbaseSdk.Prime.Model;
   using CoinbaseSdk.Prime.Model.Enums;
 
   /// <summary>
@@ -30,7 +31,7 @@ namespace CoinbaseSdk.Prime.Orders
 
     public string? ProductId { get; set; }
 
-    public OrderSide Side { get; set; }
+    public OrderSide? Side { get; set; }
 
     public OrderType Type { get; set; }
 
@@ -68,11 +69,15 @@ namespace CoinbaseSdk.Prime.Orders
 
     public bool? IsBuyExact { get; set; }
 
+    public LimitPriceType? LimitPriceType { get; set; }
+
+    public SpreadConfig SpreadConfig { get; set; }
+
     public class GetOrderPreviewRequestBuilder
     {
       private string? _portfolioId;
       private string? _productId;
-      private OrderSide _side;
+      private OrderSide? _side;
       private OrderType _type;
       private string? _baseQuantity;
       private string? _quoteValue;
@@ -91,6 +96,8 @@ namespace CoinbaseSdk.Prime.Orders
       private string? _offset;
       private string? _wigLevel;
       private bool? _isBuyExact;
+      private LimitPriceType? _limitPriceType;
+      private SpreadConfig _spreadConfig;
 
       public GetOrderPreviewRequestBuilder WithPortfolioId(string portfolioId)
       {
@@ -104,7 +111,7 @@ namespace CoinbaseSdk.Prime.Orders
         return this;
       }
 
-      public GetOrderPreviewRequestBuilder WithSide(OrderSide side)
+      public GetOrderPreviewRequestBuilder WithSide(OrderSide? side)
       {
         _side = side;
         return this;
@@ -218,6 +225,18 @@ namespace CoinbaseSdk.Prime.Orders
         return this;
       }
 
+      public GetOrderPreviewRequestBuilder WithLimitPriceType(LimitPriceType? limitPriceType)
+      {
+        _limitPriceType = limitPriceType;
+        return this;
+      }
+
+      public GetOrderPreviewRequestBuilder WithSpreadConfig(SpreadConfig spreadConfig)
+      {
+        _spreadConfig = spreadConfig;
+        return this;
+      }
+
       private void Validate()
       {
         if (string.IsNullOrWhiteSpace(_portfolioId))
@@ -251,6 +270,8 @@ namespace CoinbaseSdk.Prime.Orders
           Offset = _offset,
           WigLevel = _wigLevel,
           IsBuyExact = _isBuyExact,
+          LimitPriceType = _limitPriceType,
+          SpreadConfig = _spreadConfig,
         };
       }
     }

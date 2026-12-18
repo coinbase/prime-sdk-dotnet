@@ -16,6 +16,7 @@
 
 namespace CoinbaseSdk.Prime.Orders
 {
+  using CoinbaseSdk.Prime.Model;
   using CoinbaseSdk.Prime.Model.Enums;
 
   /// <summary>
@@ -68,6 +69,32 @@ namespace CoinbaseSdk.Prime.Orders
     public string? DisplayBaseSize { get; set; }
 
     public bool? IsBuyExact { get; set; }
+
+    public OptionGreeks OptionGreeks { get; set; }
+
+    public SpreadPreview SpreadPreview { get; set; }
+
+    public string? CurrentMarginUtilization { get; set; }
+
+    public string? CurrentMarginUtilizationRatio { get; set; }
+
+    public string? ProjectedMarginUtilization { get; set; }
+
+    public string? ProjectedMarginUtilizationRatio { get; set; }
+
+    public string? SettlCurrency { get; set; }
+
+    public MarginMode? MarginMode { get; set; }
+
+    public VenueMarginPreview VenueMarginPreview { get; set; }
+
+    public OptionGreeks OptionOrderGreeks { get; set; }
+
+    public OptionGreeks OptionCurrentGreeks { get; set; }
+
+    public OptionGreeks OptionAfterGreeks { get; set; }
+
+    public OrderPreviewFeeBreakdown FeeBreakdown { get; set; }
 
     public GetOrderPreviewResponse() { }
   }

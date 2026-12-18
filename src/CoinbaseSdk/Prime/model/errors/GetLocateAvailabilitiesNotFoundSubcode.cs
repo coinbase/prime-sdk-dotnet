@@ -29,7 +29,13 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetLocateAvailabilitiesNotFoundSubcode>))]
   public enum GetLocateAvailabilitiesNotFoundSubcode
   {
+    /// <summary>
+    /// No resource was found matching the request, or you do not have access to it.
+    /// </summary>
     AUTH_RESOURCE_NOT_FOUND,
+    /// <summary>
+    /// No locate availability data was found for the requested entity and date.
+    /// </summary>
     LOCATE_AVAILABILITY_NOT_FOUND
   }
 }

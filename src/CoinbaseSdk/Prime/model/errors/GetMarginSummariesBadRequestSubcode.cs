@@ -29,11 +29,29 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetMarginSummariesBadRequestSubcode>))]
   public enum GetMarginSummariesBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id field is required but was not provided.
+    /// </summary>
     ENTITY_ID_REQUIRED,
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The start_date value is not a valid RFC 3339 timestamp.
+    /// </summary>
     FINANCING_START_DATE_INVALID,
+    /// <summary>
+    /// The end_date value is not a valid RFC 3339 timestamp.
+    /// </summary>
     FINANCING_END_DATE_INVALID,
+    /// <summary>
+    /// The requested start_date to end_date range exceeds the maximum trailing period of 3 months for margin summaries.
+    /// </summary>
     MARGIN_SUMMARY_RANGE_INVALID,
+    /// <summary>
+    /// The margin summaries request failed a precondition, such as the entity not being in a state that supports margin summaries.
+    /// </summary>
     MARGIN_SUMMARY_FAILED_PRECONDITION
   }
 }

@@ -29,10 +29,25 @@ namespace CoinbaseSdk.Prime.Model.Errors
   [JsonConverter(typeof(JsonStringEnumConverter<GetEntityActivitiesBadRequestSubcode>))]
   public enum GetEntityActivitiesBadRequestSubcode
   {
+    /// <summary>
+    /// The entity_id is not a valid UUID.
+    /// </summary>
     ENTITY_ID_INVALID,
+    /// <summary>
+    /// The activity request contains an invalid argument, such as a malformed filter or identifier.
+    /// </summary>
     ACTIVITY_REQUEST_INVALID,
+    /// <summary>
+    /// The categories field contains a value that is not a supported activity category.
+    /// </summary>
     ACTIVITY_CATEGORY_INVALID,
+    /// <summary>
+    /// The start_time or end_time field is not a valid RFC 3339 timestamp, or end_time is earlier than start_time.
+    /// </summary>
     ACTIVITY_TIME_RANGE_INVALID,
+    /// <summary>
+    /// The statuses field contains a value that is not a supported activity status.
+    /// </summary>
     ACTIVITY_STATUS_INVALID
   }
 }

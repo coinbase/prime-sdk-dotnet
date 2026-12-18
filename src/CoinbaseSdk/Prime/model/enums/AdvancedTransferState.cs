@@ -28,6 +28,7 @@ namespace CoinbaseSdk.Prime.Model.Enums
 
   /// <summary>
   /// AdvancedTransferState represents the lifecycle state of an advanced transfer.
+  /// - ADVANCED_TRANSFER_STATE_MATCHED: The counterparties have matched. Settlement has not started. Happy path is CREATED, MATCHED, PROCESSING, DONE.
   /// </summary>
   [JsonConverter(typeof(JsonStringEnumConverter<AdvancedTransferState>))]
   public enum AdvancedTransferState
@@ -37,6 +38,11 @@ namespace CoinbaseSdk.Prime.Model.Enums
     ADVANCED_TRANSFER_STATE_DONE,
     ADVANCED_TRANSFER_STATE_CANCELLED,
     ADVANCED_TRANSFER_STATE_FAILED,
-    ADVANCED_TRANSFER_STATE_EXPIRED
+    ADVANCED_TRANSFER_STATE_EXPIRED,
+    ADVANCED_TRANSFER_STATE_REJECTED,
+    /// <summary>
+    /// The counterparties have matched. Settlement has not started. Happy path is CREATED, MATCHED, PROCESSING, DONE.
+    /// </summary>
+    ADVANCED_TRANSFER_STATE_MATCHED
   }
 }
