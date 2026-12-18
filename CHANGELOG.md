@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.9.0] - 2026-DEC-18
+
+### Added
+
+- **`WebhooksService` (`IWebhooksService`)** with 13 endpoints: `GetWebhookEventTypes`, `GetWebhookOwnerStats`, `ListWebhookSubscriptions`, `GetWebhookSubscription`, `GetWebhookDeliveryLogs`, `GetWebhookSubscriptionStats`, `GetWebhookDeliveryAttempts`, `CreateWebhookSubscription`, `ReplayWebhookEvent`, `RotateWebhookHMACSecret`, `SendWebhookSimulation`, `UpdateWebhookSubscription`, and `DeleteWebhookSubscription`, plus runnable examples under `src/CoinbaseSdk/PrimeExample/examples/webhooks/`.
+- **Order & spread models**: `SpreadConfig`, `SpreadDetails`, `SpreadLegDetails`, `SpreadPreview`, `Leg`, `LegPreview`, `OptionGreeks`, `VenueMarginPreview`, `LimitPriceType`, `SpreadLimitType`, and `MarginMode` on `CreateOrderRequest`, `GetOrderPreviewRequest`, and `GetOrderPreviewResponse`.
+- **Quote & transfer fields**: `IsBuyExact` on `CreateQuoteRequest`/`CreateQuoteResponse`; `IdempotencyKey` on `CreateAdvancedTransferRequest`.
+- **Webhook, margin, travel-rule, and fee models & enums**: `BetaWebhook*` models/enums and per-endpoint webhook error subcode enums, `CoinbaseFee`, `CrossMarginPositionBreakdown`, `CrossMarginPrimeSpotMarginContribution`, `DecodedFunctionArgument`, `MarginCallThresholds`, `MarginThreshold`, `TravelRuleNationalId`, and related enums.
+
+### Changed
+
+- **Breaking**: `CreateOrderRequest.Side` and `GetOrderPreviewRequest.Side` (and their builder `WithSide` methods) are now nullable (`OrderSide?`) to support spread orders.
+- **Breaking**: `GetCrossMarginRiskParametersResponse.MarginPeriodOfRisk` changed from `string?` to `double?` to match the OpenAPI `number` (`double`) schema.
+- **Generator**: `OpenApiSchemaCodegen` now maps OpenAPI `type: number` to `double?` instead of `string?`, fixing JSON deserialization on numeric response fields (`GetWebhookOwnerStatsResponse.OverallSuccessRate`, `GetWebhookSubscriptionStatsResponse.SuccessRate`, `GetCrossMarginRiskParametersResponse.MarginPeriodOfRisk`).
+
 ## [0.8.0] - 2026-SEP-08
 
 ### Added
